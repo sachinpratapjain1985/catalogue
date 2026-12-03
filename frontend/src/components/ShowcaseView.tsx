@@ -590,22 +590,24 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
             target="_blank"
             rel="noopener noreferrer"
             style={{
-              background: 'linear-gradient(135deg, rgba(34, 158, 217, 0.2), rgba(0, 136, 204, 0.25))',
-              border: '1px solid rgba(34, 158, 217, 0.45)',
-              color: '#38bdf8',
-              padding: '0.45rem 0.75rem',
+              background: 'linear-gradient(135deg, rgba(34, 158, 217, 0.25), rgba(0, 136, 204, 0.35))',
+              border: '1.5px solid rgba(56, 189, 248, 0.65)',
+              color: '#e0f2fe',
+              padding: '0.45rem 0.8rem',
               borderRadius: '8px',
               fontSize: '0.75rem',
               fontWeight: 700,
               display: 'flex',
               alignItems: 'center',
               gap: '0.35rem',
-              textDecoration: 'none'
+              textDecoration: 'none',
+              boxShadow: '0 0 12px rgba(34, 158, 217, 0.3)',
+              whiteSpace: 'nowrap'
             }}
             title="Chat on Telegram: +91 9718503340 (Important Old Number)"
           >
             <TelegramIcon />
-            <span>Telegram</span>
+            <span>Telegram: +91 9718503340</span>
           </a>
           <button
             onClick={handleShare}
@@ -1104,8 +1106,6 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
                   const salesRep = getRotatedSalesNumber(index);
                   const whatsappMsg = `Hello VS FASHION, I am interested in design SKU: ${item.sku_id} from your curated showcase: ${window.location.href}`;
                   const whatsappUrl = formatWhatsAppUrl(salesRep.rawPhone, whatsappMsg);
-                  const telegramMsg = `Hello VS FASHION, I am interested in design SKU: ${item.sku_id} from your curated showcase: ${window.location.href}`;
-                  const telegramUrl = formatTelegramUrl(oldTelegramContact.rawPhone || '9718503340', telegramMsg);
 
                   return (
                     <div
@@ -1229,65 +1229,31 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
                           </div>
                         </div>
 
-                        {/* WhatsApp & Telegram Inquire Buttons */}
-                        <div style={{
-                          marginTop: '0.65rem',
-                          display: 'grid',
-                          gridTemplateColumns: '1fr 1fr',
-                          gap: '0.35rem'
-                        }}>
-                          {/* WhatsApp Inquire Button */}
-                          <a
-                            href={whatsappUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            style={{
-                              background: '#25d366',
-                              color: '#fff',
-                              padding: '0.45rem 0.2rem',
-                              borderRadius: '6px',
-                              textDecoration: 'none',
-                              fontWeight: 700,
-                              fontSize: '0.72rem',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              gap: '0.25rem',
-                              boxShadow: '0 2px 8px rgba(37, 211, 102, 0.25)',
-                              whiteSpace: 'nowrap'
-                            }}
-                            title="Inquire on WhatsApp"
-                          >
-                            <MessageSquare size={13} />
-                            WhatsApp
-                          </a>
-
-                          {/* Telegram Inquire Button */}
-                          <a
-                            href={telegramUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            style={{
-                              background: 'linear-gradient(135deg, #229ED9, #0088cc)',
-                              color: '#fff',
-                              padding: '0.45rem 0.2rem',
-                              borderRadius: '6px',
-                              textDecoration: 'none',
-                              fontWeight: 700,
-                              fontSize: '0.72rem',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              gap: '0.25rem',
-                              boxShadow: '0 2px 8px rgba(34, 158, 217, 0.3)',
-                              whiteSpace: 'nowrap'
-                            }}
-                            title="Inquire on Telegram (+91 9718503340)"
-                          >
-                            <TelegramIcon />
-                            Telegram
-                          </a>
-                        </div>
+                        {/* WhatsApp Inquire Button */}
+                        <a
+                          href={whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            marginTop: '0.65rem',
+                            background: '#25d366',
+                            color: '#fff',
+                            padding: '0.45rem',
+                            borderRadius: '6px',
+                            textDecoration: 'none',
+                            fontWeight: 700,
+                            fontSize: '0.75rem',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '0.35rem',
+                            boxShadow: '0 2px 8px rgba(37, 211, 102, 0.25)'
+                          }}
+                          title="Inquire on WhatsApp"
+                        >
+                          <MessageSquare size={13} />
+                          WhatsApp Quote
+                        </a>
                       </div>
                     </div>
                   );
@@ -1674,28 +1640,40 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
             </div>
           </div>
 
-          {/* Social Profiles & Google Search */}
+          {/* Social Profiles & Subscribe for Latest Drops */}
           <div style={{
             borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-            paddingTop: '1.25rem',
-            marginBottom: '1.25rem'
+            paddingTop: '1.35rem',
+            marginBottom: '1.35rem',
+            background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(236, 72, 153, 0.06))',
+            borderRadius: '14px',
+            padding: '1.25rem 1rem',
+            border: '1px solid rgba(255, 255, 255, 0.08)'
           }}>
-            <p style={{
-              fontSize: '0.75rem',
-              letterSpacing: '1px',
-              textTransform: 'uppercase',
-              color: '#94a3b8',
-              textAlign: 'center',
-              marginBottom: '0.85rem'
-            }}>
-              Follow Our Official Channels & Reviews
-            </p>
+            <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
+              <div style={{
+                fontSize: '0.95rem',
+                fontWeight: 800,
+                color: '#fff',
+                marginBottom: '0.3rem'
+              }}>
+                ✨ Follow & Subscribe for Latest Updated Designs & New Drops
+              </div>
+              <p style={{
+                fontSize: '0.78rem',
+                color: '#cbd5e1',
+                margin: 0,
+                lineHeight: 1.45
+              }}>
+                नए डिज़ाइन्स और डेली अपडेट्स सबसे पहले पाने के लिए हमारे Instagram, YouTube और सोशल मीडिया चैनल्स को Follow & Subscribe करें:
+              </p>
+            </div>
 
             <div style={{
               display: 'flex',
               flexWrap: 'wrap',
               justifyContent: 'center',
-              gap: '0.75rem'
+              gap: '0.65rem'
             }}>
               {/* Instagram */}
               <a
@@ -1703,42 +1681,22 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
-                  color: '#f8fafc',
-                  padding: '0.5rem 0.85rem',
+                  background: 'linear-gradient(135deg, rgba(225, 48, 108, 0.22), rgba(131, 58, 180, 0.22))',
+                  border: '1px solid rgba(225, 48, 108, 0.45)',
+                  color: '#fbcfe8',
+                  padding: '0.55rem 0.95rem',
                   borderRadius: '8px',
                   textDecoration: 'none',
                   fontSize: '0.8rem',
+                  fontWeight: 700,
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '0.4rem'
+                  gap: '0.45rem',
+                  boxShadow: '0 2px 10px rgba(225, 48, 108, 0.15)'
                 }}
               >
                 <InstagramIcon />
-                @desukab2b
-              </a>
-
-              {/* Facebook */}
-              <a
-                href={brand.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
-                  color: '#f8fafc',
-                  padding: '0.5rem 0.85rem',
-                  borderRadius: '8px',
-                  textDecoration: 'none',
-                  fontSize: '0.8rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.4rem'
-                }}
-              >
-                <FacebookIcon />
-                @desukab2b
+                Follow Instagram (@desukab2b)
               </a>
 
               {/* YouTube */}
@@ -1747,41 +1705,45 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
-                  color: '#f8fafc',
-                  padding: '0.5rem 0.85rem',
+                  background: 'rgba(255, 0, 0, 0.16)',
+                  border: '1px solid rgba(239, 68, 68, 0.45)',
+                  color: '#fecaca',
+                  padding: '0.55rem 0.95rem',
                   borderRadius: '8px',
                   textDecoration: 'none',
                   fontSize: '0.8rem',
+                  fontWeight: 700,
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '0.4rem'
+                  gap: '0.45rem',
+                  boxShadow: '0 2px 10px rgba(239, 68, 68, 0.15)'
                 }}
               >
                 <YoutubeIcon />
-                @DesukaByVSFashion
+                Subscribe YouTube (@DesukaByVSFashion)
               </a>
 
-              {/* Google Search Profile */}
+              {/* Facebook */}
               <a
-                href={brand.googleMaps}
+                href={brand.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
-                  color: '#f8fafc',
-                  padding: '0.5rem 0.85rem',
+                  background: 'rgba(24, 119, 242, 0.16)',
+                  border: '1px solid rgba(59, 130, 246, 0.45)',
+                  color: '#bfdbfe',
+                  padding: '0.55rem 0.95rem',
                   borderRadius: '8px',
                   textDecoration: 'none',
                   fontSize: '0.8rem',
+                  fontWeight: 700,
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '0.4rem'
+                  gap: '0.45rem'
                 }}
               >
-                🔍 Google GMB Profile
+                <FacebookIcon />
+                Follow Facebook (@desukab2b)
               </a>
 
               {/* WhatsApp Community */}
@@ -1790,17 +1752,17 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
-                  background: 'rgba(37, 211, 102, 0.15)',
-                  border: '1px solid rgba(37, 211, 102, 0.35)',
-                  color: '#25d366',
-                  padding: '0.5rem 0.85rem',
+                  background: 'rgba(37, 211, 102, 0.16)',
+                  border: '1px solid rgba(37, 211, 102, 0.4)',
+                  color: '#4ade80',
+                  padding: '0.55rem 0.95rem',
                   borderRadius: '8px',
                   textDecoration: 'none',
                   fontSize: '0.8rem',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '0.4rem',
-                  fontWeight: 600
+                  gap: '0.45rem',
+                  fontWeight: 700
                 }}
               >
                 💬 Join WhatsApp Community
@@ -1812,21 +1774,43 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
-                  background: 'rgba(34, 158, 217, 0.15)',
-                  border: '1px solid rgba(34, 158, 217, 0.4)',
+                  background: 'rgba(34, 158, 217, 0.16)',
+                  border: '1px solid rgba(34, 158, 217, 0.45)',
                   color: '#38bdf8',
-                  padding: '0.5rem 0.85rem',
+                  padding: '0.55rem 0.95rem',
                   borderRadius: '8px',
                   textDecoration: 'none',
                   fontSize: '0.8rem',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '0.4rem',
-                  fontWeight: 600
+                  gap: '0.45rem',
+                  fontWeight: 700
                 }}
               >
                 <TelegramIcon />
                 Telegram: +91 9718503340
+              </a>
+
+              {/* Google Search Profile */}
+              <a
+                href={brand.googleMaps}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  background: 'rgba(255, 255, 255, 0.06)',
+                  border: '1px solid rgba(255, 255, 255, 0.14)',
+                  color: '#f8fafc',
+                  padding: '0.55rem 0.95rem',
+                  borderRadius: '8px',
+                  textDecoration: 'none',
+                  fontSize: '0.8rem',
+                  fontWeight: 600,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.4rem'
+                }}
+              >
+                🔍 Google GMB Profile
               </a>
             </div>
           </div>
