@@ -1014,6 +1014,166 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
               </div>
             </div>
 
+            {/* Top Quick Social Follow, Call & Location Bar */}
+            <div style={{
+              background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(236, 72, 153, 0.06))',
+              border: '1px solid rgba(255, 255, 255, 0.08)',
+              borderRadius: '12px',
+              padding: '0.9rem 1rem',
+              marginBottom: '1.25rem'
+            }}>
+              <div style={{
+                fontSize: '0.82rem',
+                fontWeight: 700,
+                color: '#e2e8f0',
+                textAlign: 'center',
+                marginBottom: '0.65rem'
+              }}>
+                ✨ Follow & Subscribe for Latest Updated Designs & New Drops
+              </div>
+              <div style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                justifyContent: 'center',
+                gap: '0.5rem'
+              }}>
+                {/* Instagram */}
+                <a
+                  href={brand.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    background: 'linear-gradient(135deg, rgba(225, 48, 108, 0.22), rgba(131, 58, 180, 0.22))',
+                    border: '1px solid rgba(225, 48, 108, 0.45)',
+                    color: '#fbcfe8',
+                    padding: '0.45rem 0.8rem',
+                    borderRadius: '8px',
+                    textDecoration: 'none',
+                    fontSize: '0.76rem',
+                    fontWeight: 700,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.4rem'
+                  }}
+                >
+                  <InstagramIcon />
+                  Follow Instagram (@desukab2b)
+                </a>
+
+                {/* YouTube */}
+                <a
+                  href={brand.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    background: 'rgba(255, 0, 0, 0.16)',
+                    border: '1px solid rgba(239, 68, 68, 0.45)',
+                    color: '#fecaca',
+                    padding: '0.45rem 0.8rem',
+                    borderRadius: '8px',
+                    textDecoration: 'none',
+                    fontSize: '0.76rem',
+                    fontWeight: 700,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.4rem'
+                  }}
+                >
+                  <YoutubeIcon />
+                  Subscribe YouTube (@DesukaByVSFashion)
+                </a>
+
+                {/* Facebook */}
+                <a
+                  href={brand.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    background: 'rgba(24, 119, 242, 0.16)',
+                    border: '1px solid rgba(59, 130, 246, 0.45)',
+                    color: '#bfdbfe',
+                    padding: '0.45rem 0.8rem',
+                    borderRadius: '8px',
+                    textDecoration: 'none',
+                    fontSize: '0.76rem',
+                    fontWeight: 700,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.4rem'
+                  }}
+                >
+                  <FacebookIcon />
+                  Follow Facebook (@desukab2b)
+                </a>
+
+                {/* WhatsApp Community */}
+                <a
+                  href={communityLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    background: 'rgba(37, 211, 102, 0.16)',
+                    border: '1px solid rgba(37, 211, 102, 0.4)',
+                    color: '#4ade80',
+                    padding: '0.45rem 0.8rem',
+                    borderRadius: '8px',
+                    textDecoration: 'none',
+                    fontSize: '0.76rem',
+                    fontWeight: 700,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.4rem'
+                  }}
+                >
+                  💬 Join WhatsApp Community
+                </a>
+
+                {/* Direct Call */}
+                <a
+                  href={formatCallUrl(oldTelegramContact.rawPhone)}
+                  style={{
+                    background: 'rgba(16, 185, 129, 0.18)',
+                    border: '1px solid rgba(16, 185, 129, 0.45)',
+                    color: '#6ee7b7',
+                    padding: '0.45rem 0.8rem',
+                    borderRadius: '8px',
+                    textDecoration: 'none',
+                    fontSize: '0.76rem',
+                    fontWeight: 700,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.4rem'
+                  }}
+                >
+                  <Phone size={14} />
+                  Call: +91 {oldTelegramContact.rawPhone.replace(/\D/g, '').slice(-10)}
+                </a>
+
+                {/* Location */}
+                <a
+                  href={brand.googleMaps}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    background: 'rgba(255, 255, 255, 0.06)',
+                    border: '1px solid rgba(255, 255, 255, 0.16)',
+                    color: '#f8fafc',
+                    padding: '0.45rem 0.8rem',
+                    borderRadius: '8px',
+                    textDecoration: 'none',
+                    fontSize: '0.76rem',
+                    fontWeight: 600,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.35rem'
+                  }}
+                >
+                  <MapPin size={14} color="#f87171" />
+                  Location
+                </a>
+              </div>
+            </div>
+
             {/* Pattern Quick Filters */}
             {availablePatterns.length > 1 && (
               <div style={{
@@ -1791,7 +1951,7 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
                 Telegram: +91 9718503340
               </a>
 
-              {/* Google Search Profile */}
+              {/* Location */}
               <a
                 href={brand.googleMaps}
                 target="_blank"
@@ -1810,7 +1970,8 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
                   gap: '0.4rem'
                 }}
               >
-                🔍 Google GMB Profile
+                <MapPin size={15} color="#f87171" />
+                Location
               </a>
             </div>
           </div>
