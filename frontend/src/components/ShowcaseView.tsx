@@ -77,6 +77,7 @@ interface ShowcaseResponse {
   expires_at?: string;
   created_at?: string;
   items?: ShowcaseItem[];
+  cardWhatsappPhone?: string | null;
   salesContacts: SalesContact[];
   callContact: CallContact;
   callContacts?: CallContact[];
@@ -243,6 +244,7 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
   const salesContacts = data?.salesContacts || [
     { name: 'VS FASHION Sales Desk 1', phone: '+918796333844', rawPhone: '8796333844' },
     { name: 'VS FASHION Sales Desk 2', phone: '+918796893844', rawPhone: '8796893844' },
+    { name: 'VS FASHION Sales Desk 3', phone: '+918796443844', rawPhone: '8796443844' },
   ];
 
   const callContacts = data?.callContacts || [
@@ -1264,8 +1266,11 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
               {displayedItems && displayedItems.length > 0 ? (
                 displayedItems.map((item, index) => {
                   const salesRep = getRotatedSalesNumber(index);
+                  const cardPhone = (data?.cardWhatsappPhone && data.cardWhatsappPhone.trim() !== '')
+                    ? data.cardWhatsappPhone.trim()
+                    : salesRep.rawPhone;
                   const whatsappMsg = `Hello VS FASHION, I am interested in design SKU: ${item.sku_id} from your curated showcase: ${window.location.href}`;
-                  const whatsappUrl = formatWhatsAppUrl(salesRep.rawPhone, whatsappMsg);
+                  const whatsappUrl = formatWhatsAppUrl(cardPhone, whatsappMsg);
 
                   return (
                     <div

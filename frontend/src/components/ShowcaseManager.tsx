@@ -30,6 +30,7 @@ interface ShowcaseLinkItem {
   views_count: number;
   is_suspended: boolean;
   suspended_at: string | null;
+  card_whatsapp_phone?: string | null;
   status: 'active' | 'suspended' | 'expired';
   remaining_seconds: number;
 }
@@ -62,6 +63,8 @@ export default function ShowcaseManager({ token, user: _user, onNavigateToCatalo
   const [copiedToken, setCopiedToken] = useState<string | null>(null);
   const [copiedShareToken, setCopiedShareToken] = useState<string | null>(null);
   const [generating, setGenerating] = useState(false);
+  const [cardPhoneMode, setCardPhoneMode] = useState<'auto' | '8796333844' | '8796893844' | '8796443844' | 'custom'>('auto');
+  const [customCardPhone, setCustomCardPhone] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'suspended' | 'expired'>('all');
 
@@ -200,6 +203,18 @@ export default function ShowcaseManager({ token, user: _user, onNavigateToCatalo
   };
 
   const handleGenerateNew = async () => {
+    const chosenCardPhone =
+      cardPhoneMode === 'auto'
+        ? null
+        : cardPhoneMode === 'custom'
+          ? customCardPhone.replace(/\D/g, '')
+          : cardPhoneMode;
+    if (cardPhoneMode === 'custom' && (!chosenCardPhone || chosenCardPhone.length < 10)) {
+      setErrorMsg('Please enter a valid 10-digit WhatsApp number for manual product card chat.');
+      setTimeout(() => setErrorMsg(''), 4000);
+      return;
+    }
+
     setGenerating(true);
     try {
       const res = await fetch('/api/admin/showcase/generate', {
@@ -208,7 +223,9 @@ export default function ShowcaseManager({ token, user: _user, onNavigateToCatalo
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`
         },
-        body: JSON.stringify({})
+        body: JSON.stringify({
+          cardWhatsappPhone: chosenCardPhone
+        })
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to generate showcase link');
@@ -323,7 +340,46 @@ export default function ShowcaseManager({ token, user: _user, onNavigateToCatalo
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
+          <select
+            value={cardPhoneMode}
+            onChange={e => setCardPhoneMode(e.target.value as any)}
+            style={{
+              background: '#0b0f19',
+              border: '1px solid rgba(37, 211, 102, 0.4)',
+              color: '#e2e8f0',
+              padding: '0.58rem 0.75rem',
+              borderRadius: '8px',
+              fontSize: '0.82rem',
+              fontWeight: 600
+            }}
+            title="Select WhatsApp number shown below each catalog image (all 3 numbers always stay at the bottom)"
+          >
+            <option value="auto">Card Chat: Auto (Any of 3)</option>
+            <option value="8796333844">Card Chat: 8796333844</option>
+            <option value="8796893844">Card Chat: 8796893844</option>
+            <option value="8796443844">Card Chat: 8796443844</option>
+            <option value="custom">Card Chat: Manual Number...</option>
+          </select>
+
+          {cardPhoneMode === 'custom' && (
+            <input
+              type="tel"
+              value={customCardPhone}
+              onChange={e => setCustomCardPhone(e.target.value)}
+              placeholder="10-digit WhatsApp"
+              style={{
+                background: '#0b0f19',
+                border: '1px solid rgba(37, 211, 102, 0.45)',
+                color: '#fff',
+                padding: '0.58rem 0.75rem',
+                borderRadius: '8px',
+                fontSize: '0.82rem',
+                width: '150px'
+              }}
+            />
+          )}
+
           <button
             onClick={() => loadData(true)}
             disabled={refreshing}
@@ -699,6 +755,19 @@ export default function ShowcaseManager({ token, user: _user, onNavigateToCatalo
                     {/* Token key */}
                     <span style={{ fontSize: '0.8rem', color: '#94a3b8', fontFamily: 'monospace' }}>
                       Token: {link.token}
+                    </span>
+
+                    {/* Assigned Card Chat Number Badge */}
+                    <span style={{
+                      fontSize: '0.72rem',
+                      fontWeight: 700,
+                      padding: '2px 8px',
+                      borderRadius: '6px',
+                      background: link.card_whatsapp_phone ? 'rgba(37, 211, 102, 0.14)' : 'rgba(99, 102, 241, 0.14)',
+                      border: link.card_whatsapp_phone ? '1px solid rgba(37, 211, 102, 0.35)' : '1px solid rgba(99, 102, 241, 0.3)',
+                      color: link.card_whatsapp_phone ? '#4ade80' : '#a5b4fc'
+                    }}>
+                      {link.card_whatsapp_phone ? `Card Chat: +91 ${link.card_whatsapp_phone}` : 'Card Chat: Auto (All 3)'}
                     </span>
                   </div>
 

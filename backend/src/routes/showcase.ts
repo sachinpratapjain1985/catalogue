@@ -56,7 +56,7 @@ publicShowcaseRouter.get('/:token', async (req: Request, res: Response): Promise
   try {
     const { brandDetails, communityLink } = await getDynamicShowcaseMeta();
     const linkRes = await query(
-      `SELECT id, token, item_ids, expires_at, created_at, views_count, is_suspended, suspended_at
+      `SELECT id, token, item_ids, expires_at, created_at, views_count, is_suspended, suspended_at, card_whatsapp_phone
        FROM showcase_links 
        WHERE token = $1`,
       [token]
@@ -148,6 +148,7 @@ publicShowcaseRouter.get('/:token', async (req: Request, res: Response): Promise
       expires_at: link.expires_at,
       created_at: link.created_at,
       items: itemsRes.rows,
+      cardWhatsappPhone: link.card_whatsapp_phone || null,
       salesContacts: getRotatedSalesContacts(),
       callContact: CALL_CONTACT,
       callContacts: CALL_CONTACTS,
@@ -230,7 +231,7 @@ adminShowcaseRouter.get('/links', async (req: AuthenticatedRequest, res: Respons
 
     const linksRes = await query(
       `SELECT id, token, item_ids, created_at, expires_at, views_count,
-              is_suspended, suspended_at,
+              is_suspended, suspended_at, card_whatsapp_phone,
               array_length(item_ids, 1) as item_count
        FROM showcase_links
        ORDER BY created_at DESC
@@ -260,6 +261,7 @@ adminShowcaseRouter.get('/links', async (req: AuthenticatedRequest, res: Respons
         views_count: parseInt(link.views_count || '0'),
         is_suspended: isSuspended,
         suspended_at: link.suspended_at,
+        card_whatsapp_phone: link.card_whatsapp_phone || null,
         status,
         remaining_seconds: isSuspended || isExpired ? 0 : Math.max(0, Math.floor((expTime - now) / 1000))
       };
@@ -458,10 +460,14 @@ adminShowcaseRouter.post('/bulk-toggle', async (req: AuthenticatedRequest, res: 
 // POST /api/admin/showcase/generate - Generate fresh 24h showcase link
 adminShowcaseRouter.post('/generate', async (req: AuthenticatedRequest, res: Response): Promise<void> => {
   const userId = req.user?.id;
-  const { itemIds } = req.body;
+  const { itemIds, cardWhatsappPhone } = req.body;
 
   try {
-    const result = await generateShowcaseLink(userId, Array.isArray(itemIds) && itemIds.length > 0 ? itemIds : undefined);
+    const result = await generateShowcaseLink(
+      userId,
+      Array.isArray(itemIds) && itemIds.length > 0 ? itemIds : undefined,
+      typeof cardWhatsappPhone === 'string' ? cardWhatsappPhone : null
+    );
     
     // Retrieve base URL
     const baseUrlRes = await query("SELECT value FROM showcase_settings WHERE key = 'base_url'");
@@ -482,7 +488,8 @@ adminShowcaseRouter.post('/generate', async (req: AuthenticatedRequest, res: Res
       token: result.token,
       url,
       expires_at: result.expires_at,
-      count: result.count
+      count: result.count,
+      card_whatsapp_phone: result.card_whatsapp_phone
     });
   } catch (err: any) {
     console.error('Error generating showcase link:', err);

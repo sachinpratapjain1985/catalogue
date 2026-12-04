@@ -172,6 +172,8 @@ export default function Catalogs({ token, user }: CatalogsProps) {
   const [showcaseErrorMsg, setShowcaseErrorMsg] = useState('');
   const [copiedShowcaseText, setCopiedShowcaseText] = useState(false);
   const [showcaseSuspending, setShowcaseSuspending] = useState(false);
+  const [showcaseCardPhoneMode, setShowcaseCardPhoneMode] = useState<'auto' | '8796333844' | '8796893844' | '8796443844' | 'custom'>('auto');
+  const [showcaseCustomPhone, setShowcaseCustomPhone] = useState('');
 
   // Messages
   const [errorMsg, setErrorMsg] = useState('');
@@ -316,6 +318,18 @@ export default function Catalogs({ token, user }: CatalogsProps) {
       const currentShowcaseIds = items.filter(it => it.is_in_showcase).map(it => it.id);
       const combinedIds = Array.from(new Set([...currentShowcaseIds, ...selectedItems]));
 
+      const chosenCardPhone =
+        showcaseCardPhoneMode === 'auto'
+          ? null
+          : showcaseCardPhoneMode === 'custom'
+            ? showcaseCustomPhone.replace(/\D/g, '')
+            : showcaseCardPhoneMode;
+      if (showcaseCardPhoneMode === 'custom' && (!chosenCardPhone || chosenCardPhone.length < 10)) {
+        setShowcaseErrorMsg('Please enter a valid 10-digit WhatsApp number for manual product card chat.');
+        setShowcaseGenerating(false);
+        return;
+      }
+
       const res = await fetch('/api/admin/showcase/generate', {
         method: 'POST',
         headers: {
@@ -323,7 +337,8 @@ export default function Catalogs({ token, user }: CatalogsProps) {
           'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify({
-          itemIds: combinedIds.length > 0 ? combinedIds : undefined
+          itemIds: combinedIds.length > 0 ? combinedIds : undefined,
+          cardWhatsappPhone: chosenCardPhone
         })
       });
       const data = await res.json();
@@ -3323,6 +3338,75 @@ ${clientUrl}
                 </div>
               </div>
 
+              {/* Product Card Direct Chat Number Selector */}
+              <div style={{
+                background: 'rgba(255, 255, 255, 0.03)',
+                border: '1px solid rgba(255, 255, 255, 0.08)',
+                borderRadius: '12px',
+                padding: '1rem',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.65rem'
+              }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.4rem' }}>
+                  <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#fff' }}>
+                    📱 WhatsApp Number Below Each Catalog Image
+                  </span>
+                  <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
+                    All 3 numbers always stay at the bottom to connect
+                  </span>
+                </div>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                  {[
+                    { id: 'auto', label: 'Auto (Any of 3)' },
+                    { id: '8796333844', label: '8796333844' },
+                    { id: '8796893844', label: '8796893844' },
+                    { id: '8796443844', label: '8796443844' },
+                    { id: 'custom', label: '+ Manual Number' }
+                  ].map(opt => {
+                    const active = showcaseCardPhoneMode === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setShowcaseCardPhoneMode(opt.id as any)}
+                        style={{
+                          padding: '0.42rem 0.75rem',
+                          borderRadius: '8px',
+                          fontSize: '0.78rem',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          border: active ? '1.5px solid #25d366' : '1px solid rgba(255,255,255,0.12)',
+                          background: active ? 'rgba(37, 211, 102, 0.18)' : 'rgba(255,255,255,0.04)',
+                          color: active ? '#4ade80' : '#cbd5e1'
+                        }}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {showcaseCardPhoneMode === 'custom' && (
+                  <input
+                    type="tel"
+                    value={showcaseCustomPhone}
+                    onChange={e => setShowcaseCustomPhone(e.target.value)}
+                    placeholder="Enter 10-digit WhatsApp number (e.g. 9811223344)"
+                    style={{
+                      background: '#0b0f19',
+                      border: '1px solid rgba(37, 211, 102, 0.45)',
+                      padding: '0.55rem 0.85rem',
+                      fontSize: '0.85rem',
+                      color: '#fff',
+                      borderRadius: '8px',
+                      marginTop: '0.15rem'
+                    }}
+                  />
+                )}
+              </div>
+
               {/* Active Link Box */}
               {showcaseActiveLink && (
                 <div style={{
@@ -3507,11 +3591,11 @@ ${clientUrl}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <Mail size={16} color="#6366f1" />
                   <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#fff' }}>
-                    Daily 7:00 AM Scheduled Email Dispatch
+                    Daily 7:00 AM Auto Link Generation (Currently Paused)
                   </span>
                 </div>
                 <p style={{ margin: 0, fontSize: '0.75rem', color: '#94a3b8', lineHeight: 1.5 }}>
-                  Every day at <strong>7:00 AM IST</strong>, the system generates a fresh 24-hour showcase link from currently selected items and emails it directly to your sales team to start forwarding to customer leads.
+                  Automatic <strong>7:00 AM IST</strong> daily link generation is currently <strong>paused</strong>. Use <em>Generate New 24h Link</em> or <em>Email to Sales Team Now</em> manually whenever needed.
                 </p>
 
                 <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.25rem' }}>
@@ -3555,7 +3639,7 @@ ${clientUrl}
                 <ul style={{ margin: '0.25rem 0 0', paddingLeft: '1.25rem' }}>
                   <li><strong>Zero Price Exposure:</strong> Rates and revised rates are strictly hidden from clients.</li>
                   <li><strong>Zero Quantity Exposure:</strong> Set pieces, total sets, and stock counts are completely hidden.</li>
-                  <li><strong>24-Hour Lifetime:</strong> After 24 hours, clients see randomized WhatsApp sales desk buttons (8796333844, 8796893844), direct call (9718503340), community link, and full social profiles.</li>
+                  <li><strong>24-Hour Lifetime:</strong> After 24 hours, clients see randomized WhatsApp sales desk buttons (8796333844, 8796893844, 8796443844), direct call (9718503340), community link, and full social profiles.</li>
                 </ul>
               </div>
             </div>

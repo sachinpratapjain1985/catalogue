@@ -6,6 +6,7 @@ import { query } from '../db';
 export const SALES_CONTACTS = [
   { name: 'VS FASHION Sales Desk 1', phone: '+918796333844', rawPhone: '8796333844' },
   { name: 'VS FASHION Sales Desk 2', phone: '+918796893844', rawPhone: '8796893844' },
+  { name: 'VS FASHION Sales Desk 3', phone: '+918796443844', rawPhone: '8796443844' },
 ];
 
 export const CALL_CONTACTS = [
@@ -52,7 +53,7 @@ export const BRAND_DETAILS = {
 };
 
 // Generates a new 24-hour showcase link
-export async function generateShowcaseLink(userId?: number, customItemIds?: number[]): Promise<{ token: string; expires_at: Date; count: number }> {
+export async function generateShowcaseLink(userId?: number, customItemIds?: number[], cardWhatsappPhone?: string | null): Promise<{ token: string; expires_at: Date; count: number; card_whatsapp_phone: string | null }> {
   let itemIds: number[] = customItemIds || [];
 
   if (!itemIds || itemIds.length === 0) {
@@ -74,21 +75,25 @@ export async function generateShowcaseLink(userId?: number, customItemIds?: numb
     }
   }
 
+  // Sanitize optional product card direct WhatsApp phone
+  const cleanCardPhone = cardWhatsappPhone ? cardWhatsappPhone.replace(/\D/g, '') : '';
+  const finalCardPhone = cleanCardPhone.length >= 10 ? cleanCardPhone.slice(-10) : null;
+
   // Generate unique 16-char random token with sk_ prefix
   const token = 'sk_' + crypto.randomBytes(8).toString('hex');
   const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
 
   await query(
-    `INSERT INTO showcase_links (token, item_ids, expires_at, created_by)
-     VALUES ($1, $2, $3, $4)`,
-    [token, itemIds, expiresAt, userId || null]
+    `INSERT INTO showcase_links (token, item_ids, expires_at, created_by, card_whatsapp_phone)
+     VALUES ($1, $2, $3, $4, $5)`,
+    [token, itemIds, expiresAt, userId || null, finalCardPhone]
   );
 
   // Automatically purge links older than 1 month (30 days) to keep backend DB clean & high-performing
   purgeExpiredShowcaseLinks().catch(() => {});
 
-  console.log(`[Showcase] Generated fresh 24h showcase link: token=${token}, items=${itemIds.length}, expires=${expiresAt.toISOString()}`);
-  return { token, expires_at: expiresAt, count: itemIds.length };
+  console.log(`[Showcase] Generated fresh 24h showcase link: token=${token}, items=${itemIds.length}, cardPhone=${finalCardPhone || 'auto'}, expires=${expiresAt.toISOString()}`);
+  return { token, expires_at: expiresAt, count: itemIds.length, card_whatsapp_phone: finalCardPhone };
 }
 
 // Automatically purges expired showcase links older than 1 month (30 days) from the database
@@ -145,7 +150,7 @@ export async function sendShowcaseEmail(token: string, targetEmail?: string): Pr
       `🧾 GSTIN: 07AKCPJ2754N1ZX (Govt. Verified B2B Wholesale)\n` +
       `⭐ Direct Call & Telegram (Important Old No.): +91 9718503340\n` +
       `✈️ Telegram Link: https://t.me/+919718503340\n` +
-      `📞 Daytime Desk: 9240202545 | WhatsApp: 8796333844\n` +
+      `📞 Daytime Desk: 9240202545 | WhatsApp: 8796333844 / 8796893844 / 8796443844\n` +
       `🌐 https://www.desukafashion.com`
     );
     const whatsappShareLink = `https://api.whatsapp.com/send?text=${whatsappShareText}`;
@@ -240,22 +245,21 @@ export async function sendShowcaseEmail(token: string, targetEmail?: string): Pr
   }
 }
 
-// Daily 7:00 AM IST Cron Job
+// Daily 7:00 AM IST Cron Job (Disabled per user request — manual generation only for now)
 export function initializeShowcaseCron(): void {
-  // Cron schedule: '0 7 * * *' (7:00 AM daily)
-  // node-cron supports timezone option
-  cron.schedule('0 7 * * *', async () => {
-    console.log('[Showcase Cron] Triggering 7:00 AM daily showcase generation...');
-    try {
-      await purgeExpiredShowcaseLinks();
-      const link = await generateShowcaseLink();
-      await sendShowcaseEmail(link.token);
-    } catch (err) {
-      console.error('[Showcase Cron] Daily showcase generation failed:', err);
-    }
-  }, {
-    timezone: 'Asia/Kolkata'
-  });
-
-  console.log('[Showcase Cron] Daily 7:00 AM IST showcase cron job initialized.');
+  // Disabled automatic daily 7:00 AM IST showcase link generation
+  // cron.schedule('0 7 * * *', async () => {
+  //   console.log('[Showcase Cron] Triggering 7:00 AM daily showcase generation...');
+  //   try {
+  //     await purgeExpiredShowcaseLinks();
+  //     const link = await generateShowcaseLink();
+  //     await sendShowcaseEmail(link.token);
+  //   } catch (err) {
+  //     console.error('[Showcase Cron] Daily showcase generation failed:', err);
+  //   }
+  // }, {
+  //   timezone: 'Asia/Kolkata'
+  // });
+  void cron; // Keep import available for when daily schedule is re-enabled
+  console.log('[Showcase Cron] Daily 7:00 AM IST automatic link generation is currently DISABLED.');
 }
