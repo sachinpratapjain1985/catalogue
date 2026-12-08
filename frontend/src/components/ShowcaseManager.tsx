@@ -230,7 +230,7 @@ export default function ShowcaseManager({ token, user: _user, onNavigateToCatalo
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to generate showcase link');
 
-      setSuccessMsg(`Generated fresh 24h showcase link with ${data.count} designs!`);
+      setSuccessMsg(`Generated fresh 36h showcase link with ${data.count} designs!`);
       setTimeout(() => setSuccessMsg(''), 4000);
       await loadData();
     } catch (err: any) {
@@ -251,13 +251,13 @@ export default function ShowcaseManager({ token, user: _user, onNavigateToCatalo
     const text = 
       `🌟 *DESUKA by VS FASHION — VIP Wholesale Collection Preview*\n\n` +
       `Namaste! Explore our fresh wholesale collection curated for ready stock and bulk orders.\n\n` +
-      `👉 *View Exclusive 24h Showcase:* \n${url}\n\n` +
+      `👉 *View Exclusive 36h Showcase:* \n${url}\n\n` +
       `⏰ *Note:* This showcase page is active for a limited time.\n\n` +
       `📍 *VS FASHION* | Netaji Gali, Gandhi Nagar, Delhi — 110031\n` +
       `🧾 GSTIN: 07AKCPJ2754N1ZX (Govt. Verified B2B Wholesale)\n` +
       `⭐ Direct Call & Telegram (Important Old No.): +91 9718503340\n` +
       `✈️ Telegram Link: https://t.me/+919718503340\n` +
-      `📞 Daytime Desk: +91 9240202545\n` +
+      `📞 Expect call from our team starting from +9179655XXXXX\n` +
       `🌐 https://www.desukafashion.com`;
     
     navigator.clipboard.writeText(text);
@@ -408,7 +408,7 @@ export default function ShowcaseManager({ token, user: _user, onNavigateToCatalo
             }}
           >
             <Sparkles size={16} />
-            {generating ? 'Generating 24h Link...' : 'Generate Fresh 24h Link'}
+            {generating ? 'Generating 36h Link...' : 'Generate Fresh 36h Link'}
           </button>
         </div>
       </div>
@@ -498,7 +498,7 @@ export default function ShowcaseManager({ token, user: _user, onNavigateToCatalo
             {suspendedLinks.length}
           </div>
           <span style={{ fontSize: '0.75rem', color: '#64748b' }}>
-            Manually halted by admin before 24h
+            Manually halted by admin before 36h
           </span>
         </div>
 
@@ -649,7 +649,7 @@ export default function ShowcaseManager({ token, user: _user, onNavigateToCatalo
           <p style={{ color: '#94a3b8', fontSize: '0.85rem', maxWidth: '420px', margin: '0 auto 1.25rem auto' }}>
             {statusFilter !== 'all' 
               ? `There are currently no links matching the '${statusFilter}' filter.` 
-              : 'Generate a 24-hour VIP client showcase link above to start sharing curated designs with buyers.'}
+              : 'Generate a 36-hour VIP client showcase link above to start sharing curated designs with buyers.'}
           </p>
           <button
             onClick={handleGenerateNew}
@@ -658,7 +658,7 @@ export default function ShowcaseManager({ token, user: _user, onNavigateToCatalo
             style={{ fontSize: '0.85rem', padding: '0.55rem 1.2rem' }}
           >
             <Sparkles size={15} style={{ marginRight: '6px' }} />
-            Generate First 24h Link
+            Generate First 36h Link
           </button>
         </div>
       ) : (
@@ -748,7 +748,7 @@ export default function ShowcaseManager({ token, user: _user, onNavigateToCatalo
                         gap: '6px'
                       }}>
                         <Clock size={13} />
-                        EXPIRED (24H COMPLETED)
+                        EXPIRED (36H COMPLETED)
                       </span>
                     )}
 
@@ -962,10 +962,10 @@ export default function ShowcaseManager({ token, user: _user, onNavigateToCatalo
                           gap: '6px',
                           cursor: 'pointer'
                         }}
-                        title="Reactivate link and give 24 hours extension"
+                        title="Reactivate link and give 36 hours extension"
                       >
                         <PlayCircle size={14} />
-                        {isActionLoading ? 'Activating...' : 'Reactivate (+24h)'}
+                        {isActionLoading ? 'Activating...' : 'Reactivate (+36h)'}
                       </button>
                     )}
 

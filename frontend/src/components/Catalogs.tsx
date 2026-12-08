@@ -162,7 +162,7 @@ export default function Catalogs({ token, user }: CatalogsProps) {
   const [filterRateRange, setFilterRateRange] = useState('');
   const [filterShowcaseOnly, setFilterShowcaseOnly] = useState(false);
 
-  // 24-Hour Showcase management states
+  // 36-Hour Showcase management states
   const [showcaseModalOpen, setShowcaseModalOpen] = useState(false);
   const [showcaseActiveLink, setShowcaseActiveLink] = useState<{ token: string; url: string; expires_at: string; item_count: number } | null>(null);
   const [showcaseGenerating, setShowcaseGenerating] = useState(false);
@@ -255,7 +255,7 @@ export default function Catalogs({ token, user }: CatalogsProps) {
     const nextState = !item.is_in_showcase;
     // Optimistic instant state update
     setItems(prev => prev.map(it => it.id === item.id ? { ...it, is_in_showcase: nextState } : it));
-    showSuccess(nextState ? `Added ${item.sku_id} to 24h Showcase!` : `Removed ${item.sku_id} from Showcase`);
+    showSuccess(nextState ? `Added ${item.sku_id} to 36h Showcase!` : `Removed ${item.sku_id} from Showcase`);
 
     try {
       const res = await fetch('/api/admin/showcase/toggle', {
@@ -286,7 +286,7 @@ export default function Catalogs({ token, user }: CatalogsProps) {
     const targets = [...selectedItems];
     // Optimistic instant UI update
     setItems(prev => prev.map(it => targets.includes(it.id) ? { ...it, is_in_showcase: add } : it));
-    showSuccess(`${targets.length} designs ${add ? 'added to' : 'removed from'} 24h showcase!`);
+    showSuccess(`${targets.length} designs ${add ? 'added to' : 'removed from'} 36h showcase!`);
 
     try {
       const res = await fetch('/api/admin/showcase/bulk-toggle', {
@@ -355,7 +355,7 @@ export default function Catalogs({ token, user }: CatalogsProps) {
           expires_at: data.expires_at,
           item_count: data.count
         });
-        setShowcaseSuccessMsg(`Fresh 24-hour showcase link generated successfully with ${data.count} designs!`);
+        setShowcaseSuccessMsg(`Fresh 36-hour showcase link generated successfully with ${data.count} designs!`);
       } else {
         setShowcaseErrorMsg(data.error || 'Failed to generate showcase link');
       }
@@ -425,7 +425,7 @@ ${clientUrl}
 🧾 GSTIN: 07AKCPJ2754N1ZX (Govt. Verified B2B Wholesale)
 ⭐ Direct Call & Telegram (Important Old No.): +91 9718503340
 ✈️ Telegram Link: https://t.me/+919718503340
-📞 Daytime Desk: +91 9240202545
+📞 Expect call from our team starting from +9179655XXXXX
 🌐 https://www.desukafashion.com`;
 
     navigator.clipboard.writeText(shareText);
@@ -1353,7 +1353,7 @@ ${clientUrl}
         >
           <div>
             <div style={{ fontSize: '0.75rem', color: '#a5b4fc', textTransform: 'uppercase', fontWeight: 700 }}>
-              🌟 24h Showcase
+              🌟 36h Showcase
             </div>
             <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#c084fc', marginTop: '0.25rem' }}>
               {showcaseDesignsCount}
@@ -1838,7 +1838,7 @@ ${clientUrl}
                 borderColor: '#6366f1',
                 fontWeight: 700
               }}
-              title="Filter to show only articles selected for 24h Showcase"
+              title="Filter to show only articles selected for 36h Showcase"
             >
               🌟 Showcase ({showcaseDesignsCount})
             </button>
@@ -1859,10 +1859,10 @@ ${clientUrl}
                 fontWeight: 700,
                 boxShadow: '0 2px 10px rgba(99, 102, 241, 0.3)'
               }}
-              title="Generate or share 24-hour showcase link with clients"
+              title="Generate or share 36-hour showcase link with clients"
             >
               <Link size={15} />
-              24h Client Link
+              36h Client Link
             </button>
 
             {/* Filter Age */}
@@ -2068,7 +2068,7 @@ ${clientUrl}
                               alignItems: 'center', 
                               gap: '3px' 
                             }}
-                            title={item.is_in_showcase ? 'Remove design from 24h Showcase' : 'Add design to 24h Showcase'}
+                            title={item.is_in_showcase ? 'Remove design from 36h Showcase' : 'Add design to 36h Showcase'}
                           >
                             <Star size={11} fill={item.is_in_showcase ? '#34d399' : 'none'} />
                             {item.is_in_showcase ? 'Showcase' : '+ Showcase'}
@@ -2825,7 +2825,7 @@ ${clientUrl}
                   fontWeight: 600,
                   cursor: 'pointer'
                 }}
-                title="Add selected designs to 24h Showcase"
+                title="Add selected designs to 36h Showcase"
               >
                 <Star size={14} fill="#34d399" />
                 + Showcase
@@ -2848,7 +2848,7 @@ ${clientUrl}
                   fontWeight: 600,
                   cursor: 'pointer'
                 }}
-                title="Remove selected designs from 24h Showcase"
+                title="Remove selected designs from 36h Showcase"
               >
                 - Showcase
               </button>
@@ -3234,7 +3234,7 @@ ${clientUrl}
         </div>
       )}
 
-      {/* 24-Hour VIP Showcase Link & 7AM Auto-Email Manager Modal */}
+      {/* 36-Hour VIP Showcase Link & 7AM Auto-Email Manager Modal */}
       {showcaseModalOpen && (
         <div className="modal-overlay" style={{ zIndex: 10500 }}>
           <div className="modal-content" style={{ maxWidth: '650px', background: '#0f172a', border: '1px solid rgba(99, 102, 241, 0.3)' }}>
@@ -3253,7 +3253,7 @@ ${clientUrl}
                   <Star size={18} fill="#fff" />
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#fff' }}>24-Hour VIP Client Showcase Manager</h3>
+                  <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#fff' }}>36-Hour VIP Client Showcase Manager</h3>
                   <p style={{ margin: '2px 0 0', fontSize: '0.75rem', color: '#94a3b8' }}>
                     Generate temporary mobile catalogs for WhatsApp Business clients (No Prices, No QTY)
                   </p>
@@ -3333,7 +3333,7 @@ ${clientUrl}
                     }}
                   >
                     <Sparkles size={15} />
-                    {showcaseGenerating ? 'Generating...' : 'Generate New 24h Link'}
+                    {showcaseGenerating ? 'Generating...' : 'Generate New 36h Link'}
                   </button>
                 </div>
               </div>
@@ -3420,7 +3420,7 @@ ${clientUrl}
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#a5b4fc', textTransform: 'uppercase', letterSpacing: '1px' }}>
-                      Active Client URL (Valid 24 Hours)
+                      Active Client URL (Valid 36 Hours)
                     </span>
                     <span style={{
                       fontSize: '0.75rem',
@@ -3563,7 +3563,7 @@ ${clientUrl}
                         gap: '0.4rem',
                         cursor: 'pointer'
                       }}
-                      title="Suspend link immediately before 24h expires"
+                      title="Suspend link immediately before 36h expires"
                     >
                       <AlertOctagon size={15} />
                       {showcaseSuspending ? 'Suspending...' : 'Suspend Before Time'}
@@ -3595,7 +3595,7 @@ ${clientUrl}
                   </span>
                 </div>
                 <p style={{ margin: 0, fontSize: '0.75rem', color: '#94a3b8', lineHeight: 1.5 }}>
-                  Automatic <strong>7:00 AM IST</strong> daily link generation is currently <strong>paused</strong>. Use <em>Generate New 24h Link</em> or <em>Email to Sales Team Now</em> manually whenever needed.
+                  Automatic <strong>7:00 AM IST</strong> daily link generation is currently <strong>paused</strong>. Use <em>Generate New 36h Link</em> or <em>Email to Sales Team Now</em> manually whenever needed.
                 </p>
 
                 <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.25rem' }}>
@@ -3639,7 +3639,7 @@ ${clientUrl}
                 <ul style={{ margin: '0.25rem 0 0', paddingLeft: '1.25rem' }}>
                   <li><strong>Zero Price Exposure:</strong> Rates and revised rates are strictly hidden from clients.</li>
                   <li><strong>Zero Quantity Exposure:</strong> Set pieces, total sets, and stock counts are completely hidden.</li>
-                  <li><strong>24-Hour Lifetime:</strong> After 24 hours, clients see randomized WhatsApp sales desk buttons (8796333844, 8796893844, 8796443844), direct call (9718503340), community link, and full social profiles.</li>
+                  <li><strong>36-Hour Lifetime:</strong> After 36 hours, clients see randomized WhatsApp sales desk buttons (8796333844, 8796893844, 8796443844), direct call (9718503340), community link, and full social profiles.</li>
                 </ul>
               </div>
             </div>

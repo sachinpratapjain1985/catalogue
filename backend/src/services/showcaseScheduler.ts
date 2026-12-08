@@ -19,15 +19,6 @@ export const CALL_CONTACTS = [
     telegram: 'https://t.me/+919718503340',
     isPrimary: true,
     isOldNumber: true
-  },
-  {
-    name: 'Direct Team Desk (Daytime)',
-    phone: '+919240202545',
-    rawPhone: '9240202545',
-    timing: 'Office Timings: 10:00 AM – 7:00 PM for Call',
-    note: 'Office Timings: 10:00 AM – 7:00 PM for Call',
-    isPrimary: false,
-    isOldNumber: false
   }
 ];
 
@@ -81,7 +72,7 @@ export async function generateShowcaseLink(userId?: number, customItemIds?: numb
 
   // Generate unique 16-char random token with sk_ prefix
   const token = 'sk_' + crypto.randomBytes(8).toString('hex');
-  const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
+  const expiresAt = new Date(Date.now() + 36 * 60 * 60 * 1000);
 
   await query(
     `INSERT INTO showcase_links (token, item_ids, expires_at, created_by, card_whatsapp_phone)
@@ -92,7 +83,7 @@ export async function generateShowcaseLink(userId?: number, customItemIds?: numb
   // Automatically purge links older than 1 month (30 days) to keep backend DB clean & high-performing
   purgeExpiredShowcaseLinks().catch(() => {});
 
-  console.log(`[Showcase] Generated fresh 24h showcase link: token=${token}, items=${itemIds.length}, cardPhone=${finalCardPhone || 'auto'}, expires=${expiresAt.toISOString()}`);
+  console.log(`[Showcase] Generated fresh 36h showcase link: token=${token}, items=${itemIds.length}, cardPhone=${finalCardPhone || 'auto'}, expires=${expiresAt.toISOString()}`);
   return { token, expires_at: expiresAt, count: itemIds.length, card_whatsapp_phone: finalCardPhone };
 }
 
@@ -150,7 +141,8 @@ export async function sendShowcaseEmail(token: string, targetEmail?: string): Pr
       `🧾 GSTIN: 07AKCPJ2754N1ZX (Govt. Verified B2B Wholesale)\n` +
       `⭐ Direct Call & Telegram (Important Old No.): +91 9718503340\n` +
       `✈️ Telegram Link: https://t.me/+919718503340\n` +
-      `📞 Daytime Desk: 9240202545 | WhatsApp: 8796333844 / 8796893844 / 8796443844\n` +
+      `📞 Expect call from our team starting from +9179655XXXXX\n` +
+      `💬 WhatsApp: 8796333844 / 8796893844 / 8796443844\n` +
       `🌐 https://www.desukafashion.com`
     );
     const whatsappShareLink = `https://api.whatsapp.com/send?text=${whatsappShareText}`;
@@ -160,19 +152,19 @@ export async function sendShowcaseEmail(token: string, targetEmail?: string): Pr
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #0f172a; color: #f8fafc; border-radius: 12px; overflow: hidden; border: 1px solid #334155;">
         <div style="background: linear-gradient(135deg, #4f46e5, #7c3aed); padding: 24px; text-align: center;">
           <h1 style="margin: 0; font-size: 24px; letter-spacing: 2px; color: #ffffff;">DESUKA by VS FASHION</h1>
-          <p style="margin: 6px 0 0; color: #e2e8f0; font-size: 13px; letter-spacing: 1px;">EXCLUSIVE 24-HOUR VIP WHOLESALE SHOWCASE</p>
+          <p style="margin: 6px 0 0; color: #e2e8f0; font-size: 13px; letter-spacing: 1px;">EXCLUSIVE 36-HOUR VIP WHOLESALE SHOWCASE</p>
         </div>
 
         <div style="padding: 24px;">
           <p style="font-size: 15px; line-height: 1.5; color: #cbd5e1;">Good Morning Sales Team,</p>
           <p style="font-size: 14px; line-height: 1.6; color: #94a3b8;">
-            Here is your daily curated catalog showcase link for <strong>${todayStr}</strong>. This VIP link is valid for <strong>24 hours only</strong>. Share it with clients who reach out via WhatsApp Business.
+            Here is your curated catalog showcase link for <strong>${todayStr}</strong>. This VIP link is valid for <strong>36 hours only</strong>. Share it with clients who reach out via WhatsApp Business.
           </p>
 
           <div style="background: #1e293b; border-radius: 8px; padding: 18px; margin: 20px 0; border: 1px solid #475569; text-align: center;">
-            <p style="margin: 0 0 10px; font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px;">Customer 24h Showcase Link</p>
+            <p style="margin: 0 0 10px; font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px;">Customer 36h Showcase Link</p>
             <a href="${showcaseUrl}" target="_blank" style="display: inline-block; background: #4f46e5; color: #ffffff; text-decoration: none; padding: 12px 24px; border-radius: 6px; font-weight: bold; font-size: 15px; word-break: break-all;">
-              Open 24h Showcase Preview
+              Open 36h Showcase Preview
             </a>
             <p style="margin: 12px 0 0; font-size: 12px; color: #38bdf8; word-break: break-all;">
               ${showcaseUrl}
@@ -193,7 +185,7 @@ export async function sendShowcaseEmail(token: string, targetEmail?: string): Pr
             <ul style="margin: 0; padding-left: 18px; font-size: 13px; color: #cbd5e1; line-height: 1.6;">
               <li>Prices, set quantities, and stock numbers are strictly hidden from clients.</li>
               <li>Only default clean catalog images are displayed.</li>
-              <li>After 24 hours, the link gracefully redirects clients to connect with sales team numbers.</li>
+              <li>After 36 hours, the link gracefully redirects clients to connect with sales team numbers.</li>
             </ul>
           </div>
 
@@ -201,7 +193,7 @@ export async function sendShowcaseEmail(token: string, targetEmail?: string): Pr
             <p style="margin: 2px 0;"><strong>VS FASHION — DESUKA</strong></p>
             <p style="margin: 2px 0;">📍 IX/6362, Netaji Gali, Gandhi Nagar, Delhi — 110031</p>
             <p style="margin: 2px 0;">🧾 GSTIN: <strong style="color: #38bdf8;">07AKCPJ2754N1ZX</strong> (Verified B2B Wholesale)</p>
-            <p style="margin: 2px 0;">⭐ <strong>Call & Telegram (Important Old No.):</strong> <a href="https://t.me/+919718503340" style="color: #38bdf8; text-decoration: none;">+91 9718503340</a> | 📞 Daytime: 9240202545 | 📧 wholesale@desukafashion.com</p>
+            <p style="margin: 2px 0;">⭐ <strong>Call & Telegram (Important Old No.):</strong> <a href="https://t.me/+919718503340" style="color: #38bdf8; text-decoration: none;">+91 9718503340</a> | 📞 Expect call from +9179655XXXXX | 📧 wholesale@desukafashion.com</p>
             <p style="margin: 2px 0;">🌐 <a href="https://www.desukafashion.com" style="color: #64748b;">https://www.desukafashion.com</a></p>
           </div>
         </div>
@@ -222,7 +214,7 @@ export async function sendShowcaseEmail(token: string, targetEmail?: string): Pr
       await transporter.sendMail({
         from: `"DESUKA by VS FASHION" <${smtpFrom}>`,
         to: recipient,
-        subject: `[DESUKA B2B] Today's 24-Hour VIP Showcase Link (${new Date().toLocaleDateString('en-IN')})`,
+        subject: `[DESUKA B2B] Today's 36-Hour VIP Showcase Link (${new Date().toLocaleDateString('en-IN')})`,
         html: htmlBody,
       });
 

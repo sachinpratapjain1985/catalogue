@@ -98,7 +98,7 @@ publicShowcaseRouter.get('/:token', async (req: Request, res: Response): Promise
       return;
     }
 
-    // Check if 24 hours expired or manually suspended before time
+    // Check if 36 hours expired or manually suspended before time
     if (isExpired) {
       res.json({
         expired: true,
@@ -313,7 +313,7 @@ adminShowcaseRouter.post('/links/:token/reactivate', async (req: AuthenticatedRe
        SET is_suspended = FALSE,
            suspended_at = NULL,
            expires_at = CASE 
-             WHEN expires_at <= NOW() THEN NOW() + INTERVAL '24 hours' 
+             WHEN expires_at <= NOW() THEN NOW() + INTERVAL '36 hours' 
              ELSE expires_at 
            END
        WHERE token = $1

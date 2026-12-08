@@ -257,15 +257,6 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
       telegram: 'https://t.me/+919718503340',
       isPrimary: true,
       isOldNumber: true
-    },
-    {
-      name: 'Direct Team Desk (Daytime)',
-      phone: '+919240202545',
-      rawPhone: '9240202545',
-      timing: 'Office Timings: 10:00 AM – 7:00 PM for Call',
-      note: 'Office Timings: 10:00 AM – 7:00 PM for Call',
-      isPrimary: false,
-      isOldNumber: false
     }
   ];
 
@@ -279,7 +270,6 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
     isPrimary: true,
     isOldNumber: true
   };
-  const daytimeDeskContact = callContacts.find(c => c.rawPhone.includes('9240202545')) || callContacts.find(c => !c.rawPhone.includes('9718503340')) || callContacts[0];
 
   const communityLink = data?.communityLink || 'https://chat.whatsapp.com/ExHwDAh5AuRGpY5WkHGSpl';
 
@@ -313,8 +303,8 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
       // If 30 days (1 month) have elapsed, mark as disappeared
       if (elapsed > 30 * 24 * 60 * 60 * 1000) {
         setIsDisappeared(true);
-      } else if (elapsed > 24 * 60 * 60 * 1000) {
-        // If 24 hours have elapsed since the user's first visit, mark as expired locally
+      } else if (elapsed > 36 * 60 * 60 * 1000) {
+        // If 36 hours have elapsed since the user's first visit, mark as expired locally
         setIsClientLockedOut(true);
       }
     }
@@ -371,7 +361,7 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
   const handleShare = () => {
     if (navigator.share) {
       navigator.share({
-        title: 'DESUKA by VS FASHION — 24h Showcase',
+        title: 'DESUKA by VS FASHION — 36h Showcase',
         text: '📢 ये सारे सैंपल कलेक्शन हैं, और डिटेल्स में देखने के लिए नीचे दिए हुए नंबर पर संपर्क करें।\nLooking for more wholesale designs or customized sets? Chat directly with our Gandhi Nagar sales desk on WhatsApp:\n',
         url: window.location.href,
       }).catch(() => {});
@@ -511,26 +501,24 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
             </div>
           </div>
 
-          <a 
-            href="tel:+919240202545"
+          <div
             style={{
-              background: 'rgba(255, 255, 255, 0.08)',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
-              color: '#f8fafc',
-              padding: '0.65rem 1.25rem',
+              background: 'rgba(99, 102, 241, 0.12)',
+              border: '1px solid rgba(99, 102, 241, 0.35)',
+              color: '#e0e7ff',
+              padding: '0.65rem 1.1rem',
               borderRadius: '10px',
-              textDecoration: 'none',
               fontWeight: 600,
-              fontSize: '0.85rem',
+              fontSize: '0.82rem',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
               gap: '0.5rem'
             }}
           >
-            <Phone size={15} />
-            Daytime Desk: +91 9240202545 (10 AM – 7 PM)
-          </a>
+            <Phone size={15} color="#818cf8" />
+            <span>Expect call from our team starting from <strong style={{ color: '#fff' }}>+9179655XXXXX</strong></span>
+          </div>
         </div>
       </div>
     );
@@ -799,48 +787,23 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
                   </div>
                 </div>
 
-                {/* Daytime Team Desk: 9240202545 */}
+                {/* Official Incoming Call Notice: +9179655XXXXX */}
                 <div style={{
-                  background: 'linear-gradient(135deg, rgba(37, 211, 102, 0.1), rgba(16, 185, 129, 0.15))',
-                  border: '1px solid rgba(37, 211, 102, 0.3)',
+                  background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(16, 185, 129, 0.1))',
+                  border: '1px solid rgba(99, 102, 241, 0.35)',
                   borderRadius: '10px',
-                  padding: '0.85rem 1rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  flexWrap: 'wrap',
-                  gap: '0.5rem'
+                  padding: '0.75rem 1rem',
+                  textAlign: 'left'
                 }}>
-                  <div style={{ textAlign: 'left' }}>
-                    <div style={{ fontSize: '0.7rem', color: '#86efac', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                      ⚡ Direct Team Desk (Daytime Desk)
-                    </div>
-                    <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#fff' }}>
-                      +91 {daytimeDeskContact.rawPhone.replace(/\D/g, '').slice(-10)}
-                    </div>
-                    <div style={{ fontSize: '0.7rem', color: '#cbd5e1' }}>
-                      Office Timings: 10:00 AM – 7:00 PM for direct team assistance
-                    </div>
+                  <div style={{ fontSize: '0.72rem', color: '#a5b4fc', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                    <Phone size={13} /> Incoming Call Verification
                   </div>
-                  <a
-                    href={formatCallUrl(daytimeDeskContact.rawPhone)}
-                    style={{
-                      background: 'linear-gradient(135deg, #25d366, #128c7e)',
-                      color: '#fff',
-                      padding: '0.6rem 1.1rem',
-                      borderRadius: '8px',
-                      fontWeight: 700,
-                      fontSize: '0.85rem',
-                      textDecoration: 'none',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.4rem',
-                      boxShadow: '0 2px 10px rgba(37, 211, 102, 0.3)'
-                    }}
-                  >
-                    <Phone size={16} />
-                    Call Now
-                  </a>
+                  <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#fff', marginTop: '0.2rem' }}>
+                    Expect call from our team starting from <span style={{ color: '#4ade80' }}>+9179655XXXXX</span>
+                  </div>
+                  <div style={{ fontSize: '0.7rem', color: '#cbd5e1', marginTop: '0.15rem' }}>
+                    हमारी टीम से कॉल +9179655XXXXX से शुरू होने वाले नंबर से आएगी
+                  </div>
                 </div>
               </div>
             </div>
@@ -1600,23 +1563,22 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
                   </div>
                 </div>
 
-                {/* Daytime Team Desk */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.6rem', flexWrap: 'wrap', fontSize: '0.8rem', color: '#94a3b8' }}>
-                  <span>Direct Team Desk (Office Timings 10 AM – 7 PM):</span>
-                  <a
-                    href={formatCallUrl(daytimeDeskContact.rawPhone)}
-                    style={{
-                      color: '#60a5fa',
-                      textDecoration: 'none',
-                      fontWeight: 700,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.25rem'
-                    }}
-                  >
-                    <Phone size={13} />
-                    +91 {daytimeDeskContact.rawPhone.replace(/\D/g, '').slice(-10)}
-                  </a>
+                {/* Incoming Call Verification Notice */}
+                <div style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.45rem',
+                  flexWrap: 'wrap',
+                  fontSize: '0.82rem',
+                  color: '#cbd5e1',
+                  background: 'rgba(99, 102, 241, 0.1)',
+                  border: '1px solid rgba(99, 102, 241, 0.25)',
+                  borderRadius: '8px',
+                  padding: '0.5rem 0.75rem'
+                }}>
+                  <Phone size={14} color="#4ade80" />
+                  <span>Expect call from our team starting from <strong style={{ color: '#4ade80' }}>+9179655XXXXX</strong></span>
                 </div>
               </div>
             </div>
@@ -1765,11 +1727,8 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
                   </div>
                 </div>
 
-                <div style={{ marginTop: '0.4rem' }}>
-                  <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Direct Team Desk (10 AM – 7 PM): </span>
-                  <a href={formatCallUrl(daytimeDeskContact.rawPhone)} style={{ color: '#60a5fa', textDecoration: 'none', fontWeight: 700, fontSize: '0.85rem' }}>
-                    +91 {daytimeDeskContact.rawPhone.replace(/\D/g, '').slice(-10)}
-                  </a>
+                <div style={{ marginTop: '0.45rem', fontSize: '0.76rem', color: '#cbd5e1' }}>
+                  📞 Expect call from our team starting from <strong style={{ color: '#4ade80' }}>+9179655XXXXX</strong>
                 </div>
 
                 <div style={{ fontSize: '0.7rem', color: '#fbbf24', marginTop: '4px' }}>
