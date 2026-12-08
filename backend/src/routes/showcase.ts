@@ -4,6 +4,7 @@ import { authenticateToken, AuthenticatedRequest } from '../middleware/auth';
 import { 
   generateShowcaseLink, 
   sendShowcaseEmail, 
+  pushDailyShowcaseToLMS,
   SALES_CONTACTS, 
   CALL_CONTACTS,
   CALL_CONTACT, 
@@ -520,6 +521,38 @@ adminShowcaseRouter.post('/send-email', async (req: AuthenticatedRequest, res: R
     res.json(emailResult);
   } catch (err: any) {
     console.error('Error triggering showcase email:', err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// POST /api/admin/showcase/push-lms - Manually push showcase link to LMS daily-link webhook
+adminShowcaseRouter.post('/push-lms', async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  const { token, title } = req.body || {};
+
+  try {
+    let targetToken = token;
+    if (!targetToken) {
+      const latestRes = await query(
+        `SELECT token FROM showcase_links
+         WHERE expires_at > NOW() AND (is_suspended IS FALSE OR is_suspended IS NULL)
+         ORDER BY created_at DESC LIMIT 1`
+      );
+      if (latestRes.rows.length > 0) {
+        targetToken = latestRes.rows[0].token;
+      } else {
+        const gen = await generateShowcaseLink(req.user?.id);
+        targetToken = gen.token;
+      }
+    }
+
+    const pushResult = await pushDailyShowcaseToLMS(targetToken, title || "Today's Catalog Showcase");
+    if (!pushResult.success) {
+      res.status(502).json(pushResult);
+      return;
+    }
+    res.json(pushResult);
+  } catch (err: any) {
+    console.error('Error pushing showcase to LMS:', err);
     res.status(500).json({ error: err.message });
   }
 });

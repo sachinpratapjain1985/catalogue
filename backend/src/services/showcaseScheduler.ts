@@ -237,21 +237,84 @@ export async function sendShowcaseEmail(token: string, targetEmail?: string): Pr
   }
 }
 
-// Daily 7:00 AM IST Cron Job (Disabled per user request — manual generation only for now)
+// Push daily showcase URL to LMS webhook (https://lms.desukafashion.com/api/catalog/daily-link)
+export async function pushDailyShowcaseToLMS(
+  token: string,
+  title = "Today's Catalog Showcase"
+): Promise<{ success: boolean; status?: number; message: string; url: string }> {
+  let showcaseUrl = `https://catalog.desukafashion.com/showcase/${token}`;
+  try {
+    const settingsRes = await query("SELECT value FROM showcase_settings WHERE key = 'base_url'");
+    let baseUrl = settingsRes.rows[0]?.value || process.env.BASE_URL || 'https://catalog.desukafashion.com';
+    if (baseUrl.includes('lms.desukafashion.com')) {
+      baseUrl = 'https://catalog.desukafashion.com';
+    }
+    baseUrl = baseUrl.replace(/\/+$/, '');
+    showcaseUrl = `${baseUrl}/showcase/${token}`;
+
+    const lmsUrl = process.env.LMS_DAILY_LINK_URL || 'https://lms.desukafashion.com/api/catalog/daily-link';
+    const apiKey = process.env.CATALOG_WEBHOOK_SECRET || 'desuka_catalog_sync_2026';
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+    const response = await fetch(lmsUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+      },
+      body: JSON.stringify({
+        url: showcaseUrl,
+        title,
+      }),
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
+
+    const responseText = await response.text().catch(() => '');
+    if (!response.ok) {
+      console.error(`[Showcase LMS Sync] Failed (${response.status}): ${responseText}`);
+      return {
+        success: false,
+        status: response.status,
+        message: `LMS responded with ${response.status}: ${responseText || response.statusText}`,
+        url: showcaseUrl,
+      };
+    }
+
+    console.log(`[Showcase LMS Sync] Successfully published daily link to LMS (${response.status}): ${showcaseUrl}`);
+    return {
+      success: true,
+      status: response.status,
+      message: `Published to LMS: ${showcaseUrl}`,
+      url: showcaseUrl,
+    };
+  } catch (err: any) {
+    console.error('[Showcase LMS Sync] Error pushing daily link to LMS:', err);
+    return {
+      success: false,
+      message: err?.message || 'Failed to push daily link to LMS',
+      url: showcaseUrl,
+    };
+  }
+}
+
+// Daily 9:30 AM IST Cron Job — Generate Showcase Link & Publish to LMS
 export function initializeShowcaseCron(): void {
-  // Disabled automatic daily 7:00 AM IST showcase link generation
-  // cron.schedule('0 7 * * *', async () => {
-  //   console.log('[Showcase Cron] Triggering 7:00 AM daily showcase generation...');
-  //   try {
-  //     await purgeExpiredShowcaseLinks();
-  //     const link = await generateShowcaseLink();
-  //     await sendShowcaseEmail(link.token);
-  //   } catch (err) {
-  //     console.error('[Showcase Cron] Daily showcase generation failed:', err);
-  //   }
-  // }, {
-  //   timezone: 'Asia/Kolkata'
-  // });
-  void cron; // Keep import available for when daily schedule is re-enabled
-  console.log('[Showcase Cron] Daily 7:00 AM IST automatic link generation is currently DISABLED.');
+  cron.schedule('30 9 * * *', async () => {
+    console.log('[Showcase Cron] Triggering 9:30 AM IST daily showcase generation & LMS publish...');
+    try {
+      await purgeExpiredShowcaseLinks();
+      const link = await generateShowcaseLink();
+      await pushDailyShowcaseToLMS(link.token, "Today's Catalog Showcase");
+      await sendShowcaseEmail(link.token);
+    } catch (err) {
+      console.error('[Showcase Cron] Daily 9:30 AM showcase generation/publish failed:', err);
+    }
+  }, {
+    timezone: 'Asia/Kolkata'
+  });
+
+  console.log('[Showcase Cron] Daily 9:30 AM IST showcase generation & LMS publish cron job initialized.');
 }

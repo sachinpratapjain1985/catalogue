@@ -241,6 +241,33 @@ export default function ShowcaseManager({ token, user: _user, onNavigateToCatalo
     }
   };
 
+  const handlePushToLms = async (tokenKey: string) => {
+    setActionLoadingToken(tokenKey);
+    try {
+      const res = await fetch('/api/admin/showcase/push-lms', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          token: tokenKey,
+          title: "Today's Catalog Showcase"
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message || data.error || 'Failed to publish to LMS');
+
+      setSuccessMsg(data.message || 'Published showcase link to LMS!');
+      setTimeout(() => setSuccessMsg(''), 4000);
+    } catch (err: any) {
+      setErrorMsg(err.message || 'Error publishing to LMS');
+      setTimeout(() => setErrorMsg(''), 4000);
+    } finally {
+      setActionLoadingToken(null);
+    }
+  };
+
   const copyLink = (url: string, tokenKey: string) => {
     navigator.clipboard.writeText(url);
     setCopiedToken(tokenKey);
@@ -871,6 +898,29 @@ export default function ShowcaseManager({ token, user: _user, onNavigateToCatalo
                   >
                     ✈️ Telegram
                   </a>
+
+                  {/* Publish to LMS */}
+                  {isActive && (
+                    <button
+                      onClick={() => handlePushToLms(link.token)}
+                      disabled={isActionLoading}
+                      className="btn btn-secondary"
+                      style={{
+                        padding: '0.5rem 0.85rem',
+                        fontSize: '0.8rem',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '5px',
+                        background: 'rgba(99, 102, 241, 0.14)',
+                        border: '1px solid rgba(99, 102, 241, 0.35)',
+                        color: '#a5b4fc'
+                      }}
+                      title="Publish this showcase link to LMS daily-link (lms.desukafashion.com)"
+                    >
+                      <Sparkles size={14} />
+                      Publish to LMS
+                    </button>
+                  )}
 
                   {/* Open in new tab */}
                   <a

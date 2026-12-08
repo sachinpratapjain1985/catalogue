@@ -172,6 +172,7 @@ export default function Catalogs({ token, user }: CatalogsProps) {
   const [showcaseErrorMsg, setShowcaseErrorMsg] = useState('');
   const [copiedShowcaseText, setCopiedShowcaseText] = useState(false);
   const [showcaseSuspending, setShowcaseSuspending] = useState(false);
+  const [showcasePushingLms, setShowcasePushingLms] = useState(false);
   const [showcaseCardPhoneMode, setShowcaseCardPhoneMode] = useState<'auto' | '8796333844' | '8796893844' | '8796443844' | 'custom'>('auto');
   const [showcaseCustomPhone, setShowcaseCustomPhone] = useState('');
 
@@ -363,6 +364,35 @@ export default function Catalogs({ token, user }: CatalogsProps) {
       setShowcaseErrorMsg(err.message || 'Server error');
     } finally {
       setShowcaseGenerating(false);
+    }
+  };
+
+  const handlePushShowcaseToLms = async () => {
+    try {
+      setShowcasePushingLms(true);
+      setShowcaseErrorMsg('');
+      setShowcaseSuccessMsg('');
+      const res = await fetch('/api/admin/showcase/push-lms', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          token: showcaseActiveLink?.token,
+          title: "Today's Catalog Showcase"
+        })
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setShowcaseSuccessMsg(data.message || 'Published showcase link to LMS successfully!');
+      } else {
+        setShowcaseErrorMsg(data.message || data.error || 'Failed to publish to LMS');
+      }
+    } catch (err: any) {
+      setShowcaseErrorMsg(err.message || 'Network error publishing to LMS');
+    } finally {
+      setShowcasePushingLms(false);
     }
   };
 
@@ -3530,6 +3560,28 @@ ${clientUrl}
 
                     <button
                       type="button"
+                      onClick={handlePushShowcaseToLms}
+                      disabled={showcasePushingLms}
+                      className="btn"
+                      style={{
+                        background: 'linear-gradient(135deg, #6366f1, #4f46e5)',
+                        color: '#fff',
+                        fontWeight: 700,
+                        fontSize: '0.85rem',
+                        padding: '0.6rem 1rem',
+                        borderRadius: '8px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.4rem',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      <Link size={15} />
+                      {showcasePushingLms ? 'Publishing to LMS...' : 'Publish to LMS'}
+                    </button>
+
+                    <button
+                      type="button"
                       onClick={handleSendShowcaseEmail}
                       disabled={showcaseSendingEmail}
                       className="btn btn-secondary"
@@ -3591,11 +3643,11 @@ ${clientUrl}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <Mail size={16} color="#6366f1" />
                   <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#fff' }}>
-                    Daily 7:00 AM Auto Link Generation (Currently Paused)
+                    Daily 9:30 AM Auto-Publish to LMS & Email Dispatch
                   </span>
                 </div>
                 <p style={{ margin: 0, fontSize: '0.75rem', color: '#94a3b8', lineHeight: 1.5 }}>
-                  Automatic <strong>7:00 AM IST</strong> daily link generation is currently <strong>paused</strong>. Use <em>Generate New 36h Link</em> or <em>Email to Sales Team Now</em> manually whenever needed.
+                  Every day at <strong>9:30 AM IST</strong>, the system automatically generates a fresh <strong>36-hour</strong> showcase link from your selected items and publishes it to <strong>LMS</strong> (<code>lms.desukafashion.com</code>).
                 </p>
 
                 <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.25rem' }}>
