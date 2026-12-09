@@ -158,6 +158,7 @@ export default function Catalogs({ token, user }: CatalogsProps) {
   const [filterWork, setFilterWork] = useState('');
   const [filterAgeLimit, setFilterAgeLimit] = useState(false);
   const [filterOffersOnly, setFilterOffersOnly] = useState(false);
+  const [filterHikeOnly, setFilterHikeOnly] = useState(false);
   const [filterStatus, setFilterStatus] = useState('');
   const [filterRateRange, setFilterRateRange] = useState('');
   const [filterShowcaseOnly, setFilterShowcaseOnly] = useState(false);
@@ -1204,6 +1205,11 @@ ${clientUrl}
         matchesOffers = !!(item.revised_rate && item.revised_rate > 0);
       }
 
+      let matchesHike = true;
+      if (filterHikeOnly) {
+        matchesHike = !!(item.hike_rate && item.hike_rate > 0);
+      }
+
       const matchesStatus = filterStatus === '' || 
         (filterStatus === 'A' && item.is_available && item.sets_count > 0 && !item.is_permanent_inactive) ||
         (filterStatus === 'OS' && item.is_available && item.sets_count === 0 && !item.is_permanent_inactive) ||
@@ -1227,7 +1233,7 @@ ${clientUrl}
       const allowedCatIds = categories.map(c => c.id);
       const isPermittedCategory = allowedCatIds.includes(item.category_id);
 
-      return isPermittedCategory && matchesSearch && matchesCategory && matchesWork && matchesAge && matchesStatus && matchesRate && matchesOffers && matchesShowcase;
+      return isPermittedCategory && matchesSearch && matchesCategory && matchesWork && matchesAge && matchesStatus && matchesRate && matchesOffers && matchesHike && matchesShowcase;
     })
     .sort((a, b) => {
       // Permanent Inactive (P-INA) always sorted to the bottom
@@ -1264,7 +1270,7 @@ ${clientUrl}
   // Reset page when search or filters change
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchTerm, filterCatId, filterAgeLimit, filterOffersOnly, filterStatus, filterRateRange]);
+  }, [searchTerm, filterCatId, filterAgeLimit, filterOffersOnly, filterHikeOnly, filterStatus, filterRateRange]);
 
   const itemsPerPage = 15;
   const totalPages = Math.ceil(filteredItems.length / itemsPerPage);
@@ -1277,6 +1283,7 @@ ${clientUrl}
   const inactiveDesigns = items.filter(item => !item.is_available && !item.is_permanent_inactive).length;
   const permanentInactiveDesigns = items.filter(item => item.is_permanent_inactive).length;
   const revisedDesigns = items.filter(item => item.revised_rate && item.revised_rate > 0).length;
+  const hikeDesigns = items.filter(item => item.hike_rate && item.hike_rate > 0).length;
   const showcaseDesignsCount = items.filter(item => item.is_in_showcase).length;
 
   return (
@@ -1343,6 +1350,34 @@ ${clientUrl}
           </div>
           <div style={{ background: 'rgba(245, 158, 11, 0.2)', padding: '0.35rem 0.55rem', borderRadius: 'var(--radius-sm)', color: '#f59e0b', fontSize: '0.75rem', fontWeight: 800 }}>
             {filterOffersOnly ? 'ACTIVE' : 'FILTER'}
+          </div>
+        </div>
+
+        <div 
+          className="glass-card" 
+          onClick={() => setFilterHikeOnly(!filterHikeOnly)}
+          style={{ 
+            padding: '1rem', 
+            display: 'flex', 
+            justifyContent: 'space-between', 
+            alignItems: 'center', 
+            borderColor: filterHikeOnly ? '#ef4444' : 'rgba(239, 68, 68, 0.25)',
+            background: filterHikeOnly ? 'rgba(239, 68, 68, 0.15)' : undefined,
+            cursor: 'pointer',
+            transition: 'all 0.2s ease'
+          }}
+          title="Click to view only Price Hike designs"
+        >
+          <div>
+            <div style={{ fontSize: '0.75rem', color: '#f87171', textTransform: 'uppercase', fontWeight: 700 }}>
+              🔺 Price Hike
+            </div>
+            <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#f87171', marginTop: '0.25rem' }}>
+              {hikeDesigns}
+            </div>
+          </div>
+          <div style={{ background: 'rgba(239, 68, 68, 0.2)', padding: '0.35rem 0.55rem', borderRadius: 'var(--radius-sm)', color: '#f87171', fontSize: '0.75rem', fontWeight: 800 }}>
+            {filterHikeOnly ? 'ACTIVE' : 'FILTER'}
           </div>
         </div>
 
@@ -1852,6 +1887,25 @@ ${clientUrl}
               title="Filter to show only articles with New / Revised Offer Price"
             >
               🔥 Offers Only ({revisedDesigns})
+            </button>
+
+            {/* Filter Price Hike Only */}
+            <button 
+              type="button"
+              className={`btn ${filterHikeOnly ? 'btn-primary' : 'btn-secondary'}`}
+              onClick={() => setFilterHikeOnly(!filterHikeOnly)}
+              style={{ 
+                padding: '0.6rem 1.2rem', 
+                fontSize: '0.85rem', 
+                whiteSpace: 'nowrap',
+                background: filterHikeOnly ? '#ef4444' : undefined,
+                color: filterHikeOnly ? '#fff' : '#f87171',
+                borderColor: '#ef4444',
+                fontWeight: 700
+              }}
+              title="Filter to show only articles with Price Hike"
+            >
+              🔺 Price Hike ({hikeDesigns})
             </button>
 
             {/* Filter Showcase Only */}
