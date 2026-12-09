@@ -1224,7 +1224,18 @@ fun StockItemCard(
                                     val parsedBase = rateText.toIntOrNull() ?: item.rate
                                     val parsedHike = if (hikeRateText.isBlank()) null else hikeRateText.toIntOrNull()
                                     // If hike is available, revised is not required
-                                    val parsedRev = if (parsedHike != null && parsedHike > 0) null else (if (revisedRateText.isBlank()) null else revisedRateText.toIntOrNull())
+                                    val parsedRev = if (parsedHike != null && parsedHike > 0) null else (if (revisedRateText.isBlank()) null else revisedRateText.toIntOrNull())
+
+                                    if (canEdit && parsedHike != null && parsedHike <= parsedBase) {
+                                        Toast.makeText(context, "Hike Price (₹$parsedHike) must be greater than Base Rate (₹$parsedBase)", Toast.LENGTH_LONG).show()
+                                        isUpdating = false
+                                        return@launch
+                                    }
+                                    if (canEdit && parsedRev != null && (parsedRev <= 0 || parsedRev >= parsedBase)) {
+                                        Toast.makeText(context, "Revised Price (₹$parsedRev) must be lower than Base Rate (₹$parsedBase)", Toast.LENGTH_LONG).show()
+                                        isUpdating = false
+                                        return@launch
+                                    }
 
                                     val finalRate = if (canEdit && parsedBase != item.rate) parsedBase else null
                                     val finalHike = if (canEdit && parsedHike != item.hike_rate) parsedHike else null

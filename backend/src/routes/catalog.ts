@@ -695,7 +695,11 @@ router.post('/items/:id/stock', async (req: AuthenticatedRequest, res: Response)
     // Handle optional revised rate update (only verify permission if revisedRate is actually changing)
     let updatedRevisedRate = item.revised_rate;
     if (revisedRate !== undefined) {
-      const parsedRevised = (revisedRate === null || revisedRate === '' || parseInt(revisedRate) <= 0) ? null : parseInt(revisedRate);
+      const parsedRevised = (revisedRate === null || revisedRate === '' || parseInt(revisedRate) <= 0) ? null : parseInt(revisedRate);
+      if (parsedRevised !== null && parsedRevised >= updatedRate) {
+        res.status(400).json({ error: `Revised Offer Price (₹${parsedRevised}) must be lower than current Base Rate (₹${updatedRate}).` });
+        return;
+      }
       if (parsedRevised !== item.revised_rate) {
         const userCheck = await query('SELECT role, can_edit_rates FROM users WHERE id = $1', [userId]);
         const userRecord = userCheck.rows[0];
@@ -722,7 +726,11 @@ router.post('/items/:id/stock', async (req: AuthenticatedRequest, res: Response)
     // Handle optional hike rate update (only verify permission if hikeRate is actually changing)
     let updatedHikeRate = item.hike_rate;
     if (hikeRate !== undefined) {
-      const parsedHike = (hikeRate === null || hikeRate === '' || parseInt(hikeRate) <= 0) ? null : parseInt(hikeRate);
+      const parsedHike = (hikeRate === null || hikeRate === '' || parseInt(hikeRate) <= 0) ? null : parseInt(hikeRate);
+      if (parsedHike !== null && parsedHike <= updatedRate) {
+        res.status(400).json({ error: `Hike Price (₹${parsedHike}) must be greater than current Base Rate (₹${updatedRate}).` });
+        return;
+      }
       if (parsedHike !== item.hike_rate) {
         const userCheck = await query('SELECT role, can_edit_rates FROM users WHERE id = $1', [userId]);
         const userRecord = userCheck.rows[0];

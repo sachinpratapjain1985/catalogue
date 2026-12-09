@@ -889,6 +889,21 @@ ${clientUrl}
     e.preventDefault();
     if (!editingItem) return;
 
+    const baseRateNum = parseInt(editRate) || 0;
+    if (editHikeRate.trim() !== '') {
+      const hikeNum = parseInt(editHikeRate);
+      if (isNaN(hikeNum) || hikeNum <= baseRateNum) {
+        showError(`Hike Price (₹${editHikeRate}) must be greater than current Base Rate (₹${baseRateNum}).`);
+        return;
+      }
+    } else if (editRevisedRate.trim() !== '') {
+      const revNum = parseInt(editRevisedRate);
+      if (isNaN(revNum) || revNum <= 0 || revNum >= baseRateNum) {
+        showError(`Revised Rate (₹${editRevisedRate}) must be lower than current Base Rate (₹${baseRateNum}).`);
+        return;
+      }
+    }
+
     try {
       setLoading(true);
       let response;
@@ -2524,8 +2539,14 @@ ${clientUrl}
                       setEditRevisedRate(e.target.value);
                       if (e.target.value.trim() !== '') setEditHikeRate('');
                     }}
-                    style={{ borderColor: editRevisedRate ? '#fbbf24' : undefined, opacity: (editHikeRate.trim() !== '' && parseInt(editHikeRate) > 0) ? 0.5 : 1 }}
+                    max={editRate ? Math.max(1, parseInt(editRate) - 1) : undefined}
+                    style={{ borderColor: (editRevisedRate.trim() !== '' && (parseInt(editRevisedRate) >= (parseInt(editRate) || 0) || parseInt(editRevisedRate) <= 0)) ? '#f43f5e' : (editRevisedRate ? '#fbbf24' : undefined), opacity: (editHikeRate.trim() !== '' && parseInt(editHikeRate) > 0) ? 0.5 : 1 }}
                   />
+                  {editRevisedRate.trim() !== '' && !editHikeRate.trim() && (parseInt(editRevisedRate) >= (parseInt(editRate) || 0) || parseInt(editRevisedRate) <= 0) && (
+                    <span style={{ color: '#f43f5e', fontSize: '0.72rem', marginTop: '3px', display: 'block' }}>
+                      Must be lower than ₹{editRate || 0}
+                    </span>
+                  )}
                 </div>
 
                 <div className="form-group">
@@ -2538,8 +2559,14 @@ ${clientUrl}
                       setEditHikeRate(e.target.value);
                       if (e.target.value.trim() !== '') setEditRevisedRate('');
                     }}
+                    min={editRate ? parseInt(editRate) + 1 : undefined}
                     style={{ borderColor: editHikeRate ? '#f43f5e' : undefined }}
                   />
+                  {editHikeRate.trim() !== '' && parseInt(editHikeRate) <= (parseInt(editRate) || 0) && (
+                    <span style={{ color: '#f43f5e', fontSize: '0.72rem', marginTop: '3px', display: 'block' }}>
+                      Must be greater than ₹{editRate || 0}
+                    </span>
+                  )}
                 </div>
 
                 <div className="form-group">

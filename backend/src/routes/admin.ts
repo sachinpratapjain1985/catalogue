@@ -869,6 +869,19 @@ router.post('/items', upload.fields([{ name: 'image', maxCount: 1 }, { name: 're
   const finalHikeRate = hikeRate && !isNaN(parseInt(hikeRate)) && parseInt(hikeRate) > 0 ? parseInt(hikeRate) : null;
   // If hike is available, revised is not required
   const finalRevisedRate = (finalHikeRate && finalHikeRate > 0) ? null : (revisedRate && !isNaN(parseInt(revisedRate)) && parseInt(revisedRate) > 0 ? parseInt(revisedRate) : null);
+
+  if (finalHikeRate !== null && finalHikeRate <= finalRate) {
+    if (fs.existsSync(primaryFile.path)) fs.unlinkSync(primaryFile.path);
+    for (const rf of realFiles) { if (fs.existsSync(rf.path)) fs.unlinkSync(rf.path); }
+    res.status(400).json({ error: `Hike Price (₹${finalHikeRate}) must be greater than Base Rate (₹${finalRate}).` });
+    return;
+  }
+  if (finalRevisedRate !== null && finalRevisedRate >= finalRate) {
+    if (fs.existsSync(primaryFile.path)) fs.unlinkSync(primaryFile.path);
+    for (const rf of realFiles) { if (fs.existsSync(rf.path)) fs.unlinkSync(rf.path); }
+    res.status(400).json({ error: `Revised Offer Price (₹${finalRevisedRate}) must be lower than Base Rate (₹${finalRate}).` });
+    return;
+  }
   let originalDate = new Date();
   if (originalCreatedAt) {
     originalDate = new Date(originalCreatedAt);
@@ -1091,6 +1104,26 @@ router.put('/items/:id', upload.fields([{ name: 'image', maxCount: 1 }]), async 
         res.status(400).json({ error: `SKU ID '${skuId.trim()}' already exists. Please choose a unique SKU.` });
         return;
       }
+    }
+
+    // Validate Hike Price > Base Rate and Revised Offer Price < Base Rate
+    const effectiveBaseRate = rate !== undefined && !isNaN(parseInt(rate)) ? parseInt(rate) : item.rate;
+    const incomingHike = hikeRate !== undefined
+      ? ((hikeRate === null || hikeRate === '' || isNaN(parseInt(hikeRate)) || parseInt(hikeRate) <= 0) ? null : parseInt(hikeRate))
+      : item.hike_rate;
+    const incomingRevised = revisedRate !== undefined
+      ? ((revisedRate === null || revisedRate === '' || isNaN(parseInt(revisedRate)) || parseInt(revisedRate) <= 0) ? null : parseInt(revisedRate))
+      : item.revised_rate;
+
+    if (incomingHike !== null && incomingHike > 0 && incomingHike <= effectiveBaseRate) {
+      if (primaryFile && fs.existsSync(primaryFile.path)) fs.unlinkSync(primaryFile.path);
+      res.status(400).json({ error: `Hike Price (₹${incomingHike}) must be greater than current Base Rate (₹${effectiveBaseRate}).` });
+      return;
+    }
+    if ((!incomingHike || incomingHike <= 0) && incomingRevised !== null && incomingRevised > 0 && incomingRevised >= effectiveBaseRate) {
+      if (primaryFile && fs.existsSync(primaryFile.path)) fs.unlinkSync(primaryFile.path);
+      res.status(400).json({ error: `Revised Offer Price (₹${incomingRevised}) must be lower than current Base Rate (₹${effectiveBaseRate}).` });
+      return;
     }
 
     // 2. Process Replacement Image if uploaded
