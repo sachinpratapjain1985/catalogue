@@ -1273,9 +1273,12 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
               {displayedItems && displayedItems.length > 0 ? (
                 displayedItems.map((item, index) => {
                   const salesRep = getRotatedSalesNumber(index);
-                  const cardPhone = (data?.cardWhatsappPhone && data.cardWhatsappPhone.trim() !== '')
-                    ? data.cardWhatsappPhone.trim()
+                  const rawCardPhone = (data?.cardWhatsappPhone && data.cardWhatsappPhone.trim() !== '')
+                    ? data.cardWhatsappPhone.trim().replace(/\D/g, '').slice(-10)
                     : salesRep.rawPhone;
+                  const cardPhone = (rawCardPhone === '8796333844' || rawCardPhone === '8796893844')
+                    ? '8796443844'
+                    : rawCardPhone;
                   const whatsappMsg = `Hello VS FASHION, I am interested in design SKU: ${item.sku_id} from your curated showcase: ${window.location.href}`;
                   const whatsappUrl = formatWhatsAppUrl(cardPhone, whatsappMsg);
 

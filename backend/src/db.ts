@@ -294,6 +294,7 @@ export const runMigrations = async () => {
     await pool.query('ALTER TABLE showcase_links ADD COLUMN IF NOT EXISTS is_suspended BOOLEAN NOT NULL DEFAULT FALSE');
     await pool.query('ALTER TABLE showcase_links ADD COLUMN IF NOT EXISTS suspended_at TIMESTAMP WITH TIME ZONE');
     await pool.query('ALTER TABLE showcase_links ADD COLUMN IF NOT EXISTS card_whatsapp_phone VARCHAR(20) DEFAULT NULL');
+    await pool.query("UPDATE showcase_links SET card_whatsapp_phone = '8796443844' WHERE card_whatsapp_phone IN ('8796333844', '8796893844')");
     await pool.query('CREATE INDEX IF NOT EXISTS idx_showcase_links_status ON showcase_links(is_suspended, expires_at DESC)');
 
     await pool.query(`

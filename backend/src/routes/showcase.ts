@@ -143,13 +143,17 @@ publicShowcaseRouter.get('/:token', async (req: Request, res: Response): Promise
       [link.item_ids]
     );
 
+    const PAUSED_NUMBERS = ['8796333844', '8796893844'];
+    const rawCardPhone = link.card_whatsapp_phone ? String(link.card_whatsapp_phone).replace(/\D/g, '').slice(-10) : null;
+    const safeCardPhone = rawCardPhone && PAUSED_NUMBERS.includes(rawCardPhone) ? '8796443844' : rawCardPhone;
+
     res.json({
       expired: false,
       token: link.token,
       expires_at: link.expires_at,
       created_at: link.created_at,
       items: itemsRes.rows,
-      cardWhatsappPhone: link.card_whatsapp_phone || null,
+      cardWhatsappPhone: safeCardPhone || null,
       salesContacts: getRotatedSalesContacts(),
       callContact: CALL_CONTACT,
       callContacts: CALL_CONTACTS,
