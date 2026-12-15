@@ -4,18 +4,19 @@ import crypto from 'crypto';
 import { query } from '../db';
 
 export const SALES_CONTACTS = [
-  { name: 'VS FASHION Sales Desk 1', phone: '+918796333844', rawPhone: '8796333844' },
-  { name: 'VS FASHION Sales Desk 2', phone: '+918796893844', rawPhone: '8796893844' },
-  { name: 'VS FASHION Sales Desk 3', phone: '+918796443844', rawPhone: '8796443844' },
+  { name: 'VS FASHION Sales Desk', phone: '+918796443844', rawPhone: '8796443844' },
+  // Temporarily paused due to WhatsApp service issue (will resume later):
+  // { name: 'VS FASHION Sales Desk 1', phone: '+918796333844', rawPhone: '8796333844' },
+  // { name: 'VS FASHION Sales Desk 2', phone: '+918796893844', rawPhone: '8796893844' },
 ];
 
 export const CALL_CONTACTS = [
   {
-    name: 'Important Old Number (Call & Telegram)',
+    name: 'Important Old Number (Call, WhatsApp & Telegram)',
     phone: '+919718503340',
     rawPhone: '9718503340',
-    timing: 'Direct Call & Telegram (24x7 Helpdesk)',
-    note: 'Important Old Registered Number for Call & Telegram',
+    timing: 'Call, WhatsApp & Telegram (24x7 Helpdesk for any help)',
+    note: 'Important Old Registered Number — Available on Call, WhatsApp & Telegram for any help',
     telegram: 'https://t.me/+919718503340',
     isPrimary: true,
     isOldNumber: true
@@ -139,10 +140,10 @@ export async function sendShowcaseEmail(token: string, targetEmail?: string): Pr
       `${showcaseUrl}\n\n` +
       `📍 IX/6362, Netaji Gali, Gandhi Nagar, Delhi — 110031\n` +
       `🧾 GSTIN: 07AKCPJ2754N1ZX (Govt. Verified B2B Wholesale)\n` +
-      `⭐ Direct Call & Telegram (Important Old No.): +91 9718503340\n` +
+      `⭐ For Any Help (Call, WhatsApp & Telegram — Old No.): +91 9718503340\n` +
       `✈️ Telegram Link: https://t.me/+919718503340\n` +
       `📞 Expect call from our team starting from +9179655XXXXX\n` +
-      `💬 WhatsApp: 8796333844 / 8796893844 / 8796443844\n` +
+      `💬 Sales Desk WhatsApp: +91 8796443844\n` +
       `🌐 https://www.desukafashion.com`
     );
     const whatsappShareLink = `https://api.whatsapp.com/send?text=${whatsappShareText}`;

@@ -3464,15 +3464,13 @@ ${clientUrl}
                     📱 WhatsApp Number Below Each Catalog Image
                   </span>
                   <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
-                    All 3 numbers always stay at the bottom to connect
+                    Sales: 8796443844 • Help (Call/WhatsApp/Telegram): 9718503340
                   </span>
                 </div>
 
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
                   {[
-                    { id: 'auto', label: 'Auto (Any of 3)' },
-                    { id: '8796333844', label: '8796333844' },
-                    { id: '8796893844', label: '8796893844' },
+                    { id: 'auto', label: 'Auto (8796443844)' },
                     { id: '8796443844', label: '8796443844' },
                     { id: 'custom', label: '+ Manual Number' }
                   ].map(opt => {
@@ -3772,7 +3770,7 @@ ${clientUrl}
                 <ul style={{ margin: '0.25rem 0 0', paddingLeft: '1.25rem' }}>
                   <li><strong>Zero Price Exposure:</strong> Rates and revised rates are strictly hidden from clients.</li>
                   <li><strong>Zero Quantity Exposure:</strong> Set pieces, total sets, and stock counts are completely hidden.</li>
-                  <li><strong>36-Hour Lifetime:</strong> After 36 hours, clients see randomized WhatsApp sales desk buttons (8796333844, 8796893844, 8796443844), direct call (9718503340), community link, and full social profiles.</li>
+                  <li><strong>36-Hour Lifetime:</strong> After 36 hours, clients see WhatsApp sales desk (8796443844), helpdesk Call/WhatsApp/Telegram (9718503340), community link, and full social profiles.</li>
                 </ul>
               </div>
             </div>

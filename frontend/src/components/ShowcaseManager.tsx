@@ -382,9 +382,7 @@ export default function ShowcaseManager({ token, user: _user, onNavigateToCatalo
             }}
             title="Select WhatsApp number shown below each catalog image (all 3 numbers always stay at the bottom)"
           >
-            <option value="auto">Card Chat: Auto (Any of 3)</option>
-            <option value="8796333844">Card Chat: 8796333844</option>
-            <option value="8796893844">Card Chat: 8796893844</option>
+            <option value="auto">Card Chat: Auto (8796443844)</option>
             <option value="8796443844">Card Chat: 8796443844</option>
             <option value="custom">Card Chat: Manual Number...</option>
           </select>
@@ -794,7 +792,7 @@ export default function ShowcaseManager({ token, user: _user, onNavigateToCatalo
                       border: link.card_whatsapp_phone ? '1px solid rgba(37, 211, 102, 0.35)' : '1px solid rgba(99, 102, 241, 0.3)',
                       color: link.card_whatsapp_phone ? '#4ade80' : '#a5b4fc'
                     }}>
-                      {link.card_whatsapp_phone ? `Card Chat: +91 ${link.card_whatsapp_phone}` : 'Card Chat: Auto (All 3)'}
+                      {link.card_whatsapp_phone ? `Card Chat: +91 ${link.card_whatsapp_phone}` : 'Card Chat: Auto (8796443844)'}
                     </span>
                   </div>
 

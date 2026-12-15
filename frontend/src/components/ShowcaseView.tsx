@@ -242,9 +242,8 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
   };
 
   const salesContacts = data?.salesContacts || [
-    { name: 'VS FASHION Sales Desk 1', phone: '+918796333844', rawPhone: '8796333844' },
-    { name: 'VS FASHION Sales Desk 2', phone: '+918796893844', rawPhone: '8796893844' },
-    { name: 'VS FASHION Sales Desk 3', phone: '+918796443844', rawPhone: '8796443844' },
+    { name: 'VS FASHION Sales Desk', phone: '+918796443844', rawPhone: '8796443844' },
+    // Temporarily paused: 8796333844, 8796893844
   ];
 
   const callContacts = data?.callContacts || [
@@ -283,7 +282,7 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
   // Helper to pick rotated sales number per article so articles strictly alternate 1 -> 2 -> 3 -> 1 -> 2 -> 3
   const getRotatedSalesNumber = (index: number) => {
     if (rotatedSalesContacts.length === 0) {
-      return { name: 'VS FASHION Sales Desk', phone: '+918796333844', rawPhone: '8796333844' };
+      return { name: 'VS FASHION Sales Desk', phone: '+918796443844', rawPhone: '8796443844' };
     }
     return rotatedSalesContacts[index % rotatedSalesContacts.length];
   };
@@ -454,27 +453,50 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
               +91 9718503340
             </div>
             <div style={{ fontSize: '0.72rem', color: '#cbd5e1', marginBottom: '0.65rem' }}>
-              Call or Telegram anytime (Old Registered Line)
+              For any help • Available on Call, WhatsApp & Telegram
             </div>
-            <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center' }}>
+            <div style={{ display: 'flex', gap: '0.45rem', justifyContent: 'center', flexWrap: 'wrap' }}>
               <a 
                 href="tel:+919718503340"
                 style={{
                   flex: 1,
+                  minWidth: '85px',
                   background: 'linear-gradient(135deg, #10b981, #059669)',
                   color: '#fff',
-                  padding: '0.55rem 0.75rem',
+                  padding: '0.55rem 0.65rem',
                   borderRadius: '8px',
                   textDecoration: 'none',
                   fontWeight: 700,
-                  fontSize: '0.82rem',
+                  fontSize: '0.8rem',
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: '0.35rem'
+                  gap: '0.3rem'
                 }}
               >
                 <Phone size={14} /> Call
+              </a>
+              <a 
+                href={formatWhatsAppUrl('9718503340', 'Hello VS FASHION, I need help with the wholesale catalog.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  flex: 1,
+                  minWidth: '95px',
+                  background: '#25d366',
+                  color: '#fff',
+                  padding: '0.55rem 0.65rem',
+                  borderRadius: '8px',
+                  textDecoration: 'none',
+                  fontWeight: 700,
+                  fontSize: '0.8rem',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.3rem'
+                }}
+              >
+                <MessageSquare size={14} /> WhatsApp
               </a>
               <a 
                 href="https://t.me/+919718503340"
@@ -482,17 +504,18 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
                 rel="noopener noreferrer"
                 style={{
                   flex: 1,
+                  minWidth: '95px',
                   background: 'linear-gradient(135deg, #229ED9, #0088cc)',
                   color: '#fff',
-                  padding: '0.55rem 0.75rem',
+                  padding: '0.55rem 0.65rem',
                   borderRadius: '8px',
                   textDecoration: 'none',
                   fontWeight: 700,
-                  fontSize: '0.82rem',
+                  fontSize: '0.8rem',
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: '0.35rem',
+                  gap: '0.3rem',
                   boxShadow: '0 2px 10px rgba(34, 158, 217, 0.4)'
                 }}
               >
@@ -733,14 +756,14 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
                         ⭐ Important Old Number
                       </span>
                       <span style={{ fontSize: '0.72rem', color: '#38bdf8', fontWeight: 700 }}>
-                        Call & Telegram (24x7)
+                        Call, WhatsApp & Telegram (For Any Help)
                       </span>
                     </div>
                     <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#fff', letterSpacing: '0.5px' }}>
                       +91 {oldTelegramContact.rawPhone.replace(/\D/g, '').slice(-10)}
                     </div>
                     <div style={{ fontSize: '0.72rem', color: '#cbd5e1', marginTop: '0.15rem' }}>
-                      Our original registered number • Available on Direct Call & Telegram
+                      For any help • Available on Direct Call, WhatsApp & Telegram
                     </div>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -749,19 +772,40 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
                       style={{
                         background: 'linear-gradient(135deg, #10b981, #059669)',
                         color: '#fff',
-                        padding: '0.6rem 1rem',
+                        padding: '0.6rem 0.9rem',
                         borderRadius: '8px',
                         fontWeight: 700,
-                        fontSize: '0.85rem',
+                        fontSize: '0.82rem',
                         textDecoration: 'none',
                         display: 'inline-flex',
                         alignItems: 'center',
-                        gap: '0.4rem',
+                        gap: '0.35rem',
                         boxShadow: '0 2px 10px rgba(16, 185, 129, 0.3)'
                       }}
                     >
                       <Phone size={15} />
                       Call
+                    </a>
+                    <a
+                      href={formatWhatsAppUrl(oldTelegramContact.rawPhone, 'Hello VS FASHION, I need help with the wholesale catalog.')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        background: '#25d366',
+                        color: '#fff',
+                        padding: '0.6rem 0.9rem',
+                        borderRadius: '8px',
+                        fontWeight: 700,
+                        fontSize: '0.82rem',
+                        textDecoration: 'none',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.35rem',
+                        boxShadow: '0 2px 10px rgba(37, 211, 102, 0.3)'
+                      }}
+                    >
+                      <MessageSquare size={15} />
+                      WhatsApp
                     </a>
                     <a
                       href={formatTelegramUrl(oldTelegramContact.rawPhone)}
@@ -770,14 +814,14 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
                       style={{
                         background: 'linear-gradient(135deg, #229ED9, #0088cc)',
                         color: '#fff',
-                        padding: '0.6rem 1rem',
+                        padding: '0.6rem 0.9rem',
                         borderRadius: '8px',
                         fontWeight: 700,
-                        fontSize: '0.85rem',
+                        fontSize: '0.82rem',
                         textDecoration: 'none',
                         display: 'inline-flex',
                         alignItems: 'center',
-                        gap: '0.4rem',
+                        gap: '0.35rem',
                         boxShadow: '0 2px 12px rgba(34, 158, 217, 0.4)'
                       }}
                     >
@@ -1515,23 +1559,26 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
                         ⭐ Important Old Number
                       </span>
                       <span style={{ fontSize: '0.72rem', color: '#38bdf8', fontWeight: 700 }}>
-                        Call & Telegram
+                        Call, WhatsApp & Telegram (For Any Help)
                       </span>
                     </div>
                     <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#fff' }}>
                       +91 {oldTelegramContact.rawPhone.replace(/\D/g, '').slice(-10)}
                     </div>
+                    <div style={{ fontSize: '0.7rem', color: '#cbd5e1', marginTop: '0.1rem' }}>
+                      Available for any help on Call, WhatsApp & Telegram
+                    </div>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
                     <a
                       href={formatCallUrl(oldTelegramContact.rawPhone)}
                       style={{
                         background: 'linear-gradient(135deg, #10b981, #059669)',
                         color: '#fff',
-                        padding: '0.45rem 0.85rem',
+                        padding: '0.45rem 0.75rem',
                         borderRadius: '6px',
                         fontWeight: 700,
-                        fontSize: '0.8rem',
+                        fontSize: '0.78rem',
                         textDecoration: 'none',
                         display: 'inline-flex',
                         alignItems: 'center',
@@ -1541,16 +1588,35 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
                       <Phone size={13} /> Call
                     </a>
                     <a
+                      href={formatWhatsAppUrl(oldTelegramContact.rawPhone, 'Hello VS FASHION, I need help with the wholesale catalog.')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        background: '#25d366',
+                        color: '#fff',
+                        padding: '0.45rem 0.75rem',
+                        borderRadius: '6px',
+                        fontWeight: 700,
+                        fontSize: '0.78rem',
+                        textDecoration: 'none',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.3rem'
+                      }}
+                    >
+                      <MessageSquare size={13} /> WhatsApp
+                    </a>
+                    <a
                       href={formatTelegramUrl(oldTelegramContact.rawPhone)}
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{
                         background: 'linear-gradient(135deg, #229ED9, #0088cc)',
                         color: '#fff',
-                        padding: '0.45rem 0.85rem',
+                        padding: '0.45rem 0.75rem',
                         borderRadius: '6px',
                         fontWeight: 700,
-                        fontSize: '0.8rem',
+                        fontSize: '0.78rem',
                         textDecoration: 'none',
                         display: 'inline-flex',
                         alignItems: 'center',
@@ -1673,7 +1739,7 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
             <div style={{ display: 'flex', gap: '0.6rem' }}>
               <Phone size={18} color="#10b981" style={{ flexShrink: 0, marginTop: '2px' }} />
               <div>
-                <strong style={{ color: '#fff' }}>Direct Call Helpline & Telegram:</strong>
+                <strong style={{ color: '#fff' }}>Helpline (For Any Help):</strong>
 
                 {/* Highlighted Old Number: 9718503340 */}
                 <div style={{
@@ -1684,7 +1750,7 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
                   borderRadius: '8px',
                   boxShadow: '0 0 12px rgba(34, 158, 217, 0.2)'
                 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
                     <span style={{
                       background: 'linear-gradient(135deg, #f59e0b, #d97706)',
                       color: '#000',
@@ -1697,12 +1763,31 @@ export default function ShowcaseView({ token }: ShowcaseViewProps) {
                       ⭐ Important Old Number
                     </span>
                     <span style={{ fontSize: '0.7rem', color: '#38bdf8', fontWeight: 700 }}>
-                      Call & Telegram (24x7)
+                      Call, WhatsApp & Telegram (For Any Help)
                     </span>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginTop: '0.25rem', flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.3rem', flexWrap: 'wrap' }}>
                     <a href={formatCallUrl(oldTelegramContact.rawPhone)} style={{ color: '#fff', textDecoration: 'none', fontWeight: 800, fontSize: '0.95rem' }}>
                       +91 {oldTelegramContact.rawPhone.replace(/\D/g, '').slice(-10)}
+                    </a>
+                    <a
+                      href={formatWhatsAppUrl(oldTelegramContact.rawPhone, 'Hello VS FASHION, I need help with the wholesale catalog.')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        background: '#25d366',
+                        color: '#fff',
+                        textDecoration: 'none',
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                        padding: '0.2rem 0.55rem',
+                        borderRadius: '4px',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.25rem'
+                      }}
+                    >
+                      <MessageSquare size={12} /> WhatsApp
                     </a>
                     <a
                       href={formatTelegramUrl(oldTelegramContact.rawPhone)}
